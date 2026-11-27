@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/*  Mutable terminal-editorial design system                            */
+/*  Palette (dark terminal family): near-black ground, warm off-white   */
+/*  ink, ONE signal accent that permutates per visit.                   */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  :root {
+    --bg: 12 10 10;            /* #0c0a0a warm near-black */
+    --bg2: 20 16 16;           /* elevated surface #141010 */
+    --ink: 245 237 232;        /* warm off-white */
+    --muted: 143 133 128;      /* warm gray */
+    --line: 245 237 232;       /* border color (used at low alpha) */
+    --accent: #f40c3f;
+    --accent-rgb: 244 12 63;
+
+    --background: var(--bg);
+    --foreground: var(--ink);
+    --card: var(--bg2);
+    --card-foreground: var(--ink);
+    --popover: var(--bg2);
+    --popover-foreground: var(--ink);
+    --primary: var(--ink);
+    --primary-foreground: var(--bg);
+    --secondary: var(--bg2);
+    --secondary-foreground: var(--ink);
+    --muted: 143 133 128;
+    --muted-foreground: 143 133 128;
+    --accent: var(--bg2);
+    --accent-foreground: var(--ink);
+    --destructive: 244 12 63;
+    --destructive-foreground: 12 10 10;
+    --border: 20 16 16;
+    --input: 20 16 16;
+    --ring: var(--accent-rgb);
+    --radius: 0rem;
+
+    --font-display: 'Clash Display', 'Arial Narrow', sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  }
+
+  html[data-theme='aqua'] { --accent: #2ee6c8; --accent-rgb: 46 230 200; }
+  html[data-theme='amber'] { --accent: #ffb000; --accent-rgb: 255 176 0; }
+  html[data-theme='volt'] { --accent: #b8f53d; --accent-rgb: 184 245 61; }
+  html[data-theme='cobalt'] { --accent: #2b4eff; --accent-rgb: 43 78 255; }
+
+  * {
+    border-color: rgb(var(--line) / 0.14);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--ink));
+    font-family: var(--font-serif);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgb(var(--accent-rgb));
+    color: rgb(var(--bg));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent-rgb));
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: rgb(var(--bg)); }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--ink) / 0.18);
+    border: 3px solid rgb(var(--bg));
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--accent-rgb)); }
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--ink) / 0.18) rgb(var(--bg)); }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-serifed { font-family: var(--font-serif); }
+  .font-monoed { font-family: var(--font-mono); }
+
+  .accent { color: rgb(var(--accent-rgb)); }
+  .accent-bg { background-color: rgb(var(--accent-rgb)); }
+  .accent-border { border-color: rgb(var(--accent-rgb)); }
+
+  .text-muted-warm { color: rgb(var(--muted)); }
+
+  .hairline-t { border-top: 1px solid rgb(var(--line) / 0.14); }
+  .hairline-b { border-bottom: 1px solid rgb(var(--line) / 0.14); }
+  .hairline { border: 1px solid rgb(var(--line) / 0.14); }
+
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+  }
+
+  /* ---- text-slide hover link (two stacked rows, translate on hover) ---- */
+  .slide-link {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+  .slide-link > .slide-inner {
+    display: block;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .slide-link > .slide-inner > span {
+    display: block;
+  }
+  .slide-link > .slide-inner > span:last-child {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    color: rgb(var(--accent-rgb));
+  }
+  .slide-link:hover > .slide-inner,
+  .slide-link:focus-visible > .slide-inner {
+    transform: translateY(-100%);
+  }
+
+  /* ---- blinking console caret ---- */
+  .caret::after {
+    content: '▌';
+    margin-left: 2px;
+    color: rgb(var(--accent-rgb));
+    animation: caret-blink 1.05s steps(1) infinite;
+  }
+  @keyframes caret-blink {
+    0%, 55% { opacity: 1; }
+    56%, 100% { opacity: 0; }
+  }
+
+  /* ---- status pulse dot ---- */
+  .pulse-dot {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background-color: rgb(var(--accent-rgb));
+  }
+  .pulse-dot::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 9999px;
+    border: 1px solid rgb(var(--accent-rgb));
+    animation: dot-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  @keyframes dot-ping {
+    0% { transform: scale(0.5); opacity: 0.9; }
+    80%, 100% { transform: scale(1.9); opacity: 0; }
+  }
+
+  /* ---- scroll reveal (JS-gated so content is never hidden without JS) ---- */
+  html.js-anim .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html.js-anim .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---- marquee ticker ---- */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 30s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---- grain-ish scanline detail on hero only ---- */
+  .scanlines {
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgb(var(--ink) / 0.025) 0px,
+      rgb(var(--ink) / 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  }
+
+  /* ---- integrity corruption veil ---- */
+  .corrupt-veil {
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgb(var(--ink) / 0.05) 0px,
+      rgb(var(--ink) / 0.05) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    mix-blend-mode: screen;
+  }
+
+  /* ---- night corruption ---- */
+  [data-corrupt='night'] {
+    animation: corrupt-jitter 7s steps(1) infinite;
+  }
+  @keyframes corrupt-jitter {
+    0%, 91%, 100% { transform: none; filter: none; }
+    92% { transform: translateX(1px) skewX(0.15deg); filter: contrast(1.15); }
+    94% { transform: translateX(-1px); }
+    96% { transform: skewX(-0.12deg); filter: contrast(1); }
+  }
+  .night-flicker {
+    color: rgb(var(--accent-rgb));
+    animation: night-flick 2.4s steps(1) infinite;
+  }
+  @keyframes night-flick {
+    0%, 78%, 100% { opacity: 1; }
+    80% { opacity: 0.25; }
+    84% { opacity: 1; }
+    88% { opacity: 0.4; }
+    92% { opacity: 1; }
+  }
+
+  /* ---- sound toggle equalizer ---- */
+  .eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 10px;
+  }
+  .eq i {
+    display: block;
+    width: 2px;
+    background-color: rgb(var(--accent-rgb));
+    animation: eq-bounce 0.9s ease-in-out infinite;
+  }
+  .eq i:nth-child(1) { animation-delay: 0s; }
+  .eq i:nth-child(2) { animation-delay: 0.22s; }
+  .eq i:nth-child(3) { animation-delay: 0.44s; }
+  @keyframes eq-bounce {
+    0%, 100% { height: 3px; }
+    50% { height: 10px; }
+  }
+
+  /* ---- burn progress bar ---- */
+  .burn-bar {
+    transform-origin: left;
+    animation: burn-fill 2.05s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+  }
+  @keyframes burn-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .caret::after { animation: none; }
+    .eq i { animation: none; height: 5px; }
+    .pulse-dot::after { animation: none; opacity: 0; }
+    .marquee-track { animation: none; }
+    html.js-anim .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .slide-link > .slide-inner { transition: none; }
+  }
+}
