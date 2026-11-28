@@ -91,6 +91,25 @@ export const PROJECTS: Project[] = [
     ],
     repo: 'https://github.com/andlivshukla539/RailFocus',
   },
+  {
+    id: 'trustgate',
+    ticker: 'TRGT',
+    title: 'TrustGate',
+    year: '2026',
+    role: 'AI Security + Full-Stack',
+    description:
+      'Deterministic pre-LLM security gate that detects and quarantines hidden PDF text, zero-width characters, homoglyphs, and prompt injections before AI resume screeners see them.',
+    longDescription:
+      'A production-grade adversarial resume-screening pipeline combining a pure-Python deterministic detection gate (FastAPI + PyMuPDF) with a hardened LLM scorer and a Next.js 14 / Three.js interactive dashboard, backed by a 40-resume attack success rate (ASR) benchmark.',
+    stack: ['Next.js 14', 'TypeScript', 'Python', 'FastAPI', 'PyMuPDF', 'Gemini API'],
+    metric: { label: 'threat classes detected', value: '6' },
+    highlights: [
+      'Deterministic pre-LLM gate (zero LLM calls) catching hidden text, zero-width chars, off-page spans, homoglyphs, injections, and metadata',
+      'Quarantines adversarial spans with [QUARANTINED:<type>] markers while preserving exact page bounding boxes for UI highlighting',
+      '40-resume ASR benchmark (20 clean, 20 adversarial across 4 attack classes) comparing Gate OFF vs Gate ON scoring',
+    ],
+    repo: 'https://github.com/andlivshukla539/TrustGate',
+  },
 ];
 
 export interface ExperienceItem {

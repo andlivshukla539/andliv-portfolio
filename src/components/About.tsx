@@ -86,7 +86,7 @@ export function About({ state, night }: { state: MutationState; night: boolean }
 
           <div className="reveal mt-14 grid gap-10 sm:grid-cols-3">
             {[
-              { n: '3', l: 'featured projects built' },
+              { n: '4', l: 'featured projects built' },
               { n: '5', l: 'rate-limiting algorithms engineered' },
               { n: '2027', l: 'b.tech it · abes engineering college' },
             ].map((s) => (
