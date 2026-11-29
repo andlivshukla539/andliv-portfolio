@@ -23,7 +23,7 @@ export function GenomeHUD() {
   return (
     <div
       aria-hidden="true"
-      className="fixed bottom-4 left-4 z-40 hidden select-none font-monoed text-[10px] uppercase tracking-[0.14em] text-muted-warm sm:block"
+      className="fixed bottom-4 left-4 z-40 hidden select-none font-monoed text-[14px] uppercase tracking-[0.14em] text-muted-warm sm:block"
     >
       <div className="hairline bg-[rgb(var(--bg)/0.75)] px-3 py-2 backdrop-blur-sm">
         <div className="flex items-center gap-3">

@@ -52,7 +52,7 @@ export function Console({ lines, speed = 26 }: { lines: ConsoleLine[]; speed?: n
   }, []);
 
   return (
-    <div className="font-monoed text-[12px] leading-[1.9] text-muted-warm" aria-live="off">
+    <div className="font-monoed text-[14px] leading-[1.9] text-muted-warm" aria-live="off">
       {out.map((l, i) => (
         <div key={i}>
           {l.prompt !== undefined && <span className="accent">{l.prompt} </span>}

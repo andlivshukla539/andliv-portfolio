@@ -1,35 +1,24 @@
-import { Console } from './Console';
 import { PROFILE, TICKER_ITEMS, type Project } from '../lib/content';
-import { genomeHex, type GenomeState } from '../lib/genome';
+import type { GenomeState } from '../lib/genome';
 import type { MutationState } from '../lib/mutation';
 
 interface HeroProps {
   state: MutationState;
   projects: Project[];
-  genome: GenomeState;
+  genome?: GenomeState;
 }
 
-function pad(n: number, w = 4): string {
-  return String(n).padStart(w, '0');
-}
-
-export function Hero({ state, projects, genome }: HeroProps) {
+export function Hero({ state, projects }: HeroProps) {
   const featured = projects[0];
   const v = state.variant;
-
-  const consoleLines = [
-    { prompt: '$', text: `boot andliv.shukla/GENOME — visit #${pad(state.visitNumber)} · gen ${state.generation}` },
-    { prompt: '>', text: `seed 0x${state.seedHex} · accent:${state.theme.name} · layout:${v} · formation:${state.formation}` },
-    { prompt: '>', text: 'attaching entropy stream — your cursor is a mutagen', accent: 'accent' },
-    { prompt: '>', text: 'rendering a page that has never existed before…' },
-  ];
 
   return (
     <section id="top" className="scanlines relative flex min-h-[100dvh] flex-col justify-between overflow-hidden pt-28 md:pt-14">
       <div className="mx-auto w-full max-w-[1500px] px-4 sm:px-8">
-        {/* console boot log */}
-        <div className="hairline-b pb-5 pt-6">
-          <Console lines={consoleLines} />
+        {/* role & location bar */}
+        <div className="hairline-b flex flex-wrap items-center justify-between gap-2 pb-4 pt-6 font-monoed text-[14px] uppercase tracking-[0.14em] text-muted-warm">
+          <span>full-stack · ai security · cross-platform mobile</span>
+          <span className="accent">b.tech it · 2023–2027</span>
         </div>
 
         {/* massive display name — arrangement permutates */}
@@ -59,11 +48,8 @@ export function Hero({ state, projects, genome }: HeroProps) {
 
           <div data-clearzone className={v === 'center' ? 'mt-10 max-w-xl' : v === 'split' ? 'lg:pb-4 lg:text-left' : 'mt-10 max-w-xl'}>
             <p className="font-serifed text-[clamp(1.15rem,2.2vw,1.6rem)] leading-snug text-[rgb(var(--ink))]">
-              {PROFILE.tagline} Trading simulators, distributed rate limiters, offline-first
-              mobile apps — <em className="accent not-italic">shipped, not just started.</em>
-            </p>
-            <p className="mt-5 font-monoed text-[11px] uppercase tracking-[0.16em] text-muted-warm">
-              {state.greeting} <span className="accent">#{pad(state.visitNumber)}</span>
+              {PROFILE.tagline} AI security gates, trading simulators, distributed rate limiters,
+              offline-first mobile apps — <em className="accent not-italic">shipped, not just started.</em>
             </p>
           </div>
         </div>
@@ -71,7 +57,7 @@ export function Hero({ state, projects, genome }: HeroProps) {
 
       {/* bottom meta strip */}
       <div className="hairline-t">
-        <div className="mx-auto grid max-w-[1500px] grid-cols-2 gap-4 px-4 py-4 font-monoed text-[10px] uppercase tracking-[0.14em] text-muted-warm sm:grid-cols-4 sm:px-8">
+        <div className="mx-auto grid max-w-[1500px] grid-cols-2 gap-4 px-4 py-4 font-monoed text-[14px] uppercase tracking-[0.14em] text-muted-warm sm:grid-cols-4 sm:px-8">
           <span>loc — {PROFILE.location}</span>
           <span>
             featured — <span className="accent">{featured.ticker}</span> {featured.title}
@@ -80,7 +66,7 @@ export function Hero({ state, projects, genome }: HeroProps) {
             b.tech it — class of <span className="text-[rgb(var(--ink))]">2027</span>
           </span>
           <span className="text-right">
-            your genome <span className="accent">0x{genomeHex(genome)}</span>
+            theme — <span className="accent">{state.theme.label}</span>
           </span>
         </div>
         {/* ticker */}
@@ -89,7 +75,7 @@ export function Hero({ state, projects, genome }: HeroProps) {
             {[0, 1].map((k) => (
               <span key={k} className="flex shrink-0 items-center">
                 {TICKER_ITEMS.map((t, i) => (
-                  <span key={i} className="flex items-center font-monoed text-[10px] uppercase tracking-[0.18em] text-muted-warm">
+                  <span key={i} className="flex items-center font-monoed text-[14px] uppercase tracking-[0.18em] text-muted-warm">
                     <span className="px-6">{t}</span>
                     <span className="accent">✦</span>
                   </span>

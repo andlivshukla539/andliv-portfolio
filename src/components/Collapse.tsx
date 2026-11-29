@@ -80,7 +80,7 @@ export function Collapse({ genome, state, open, onClose }: Props) {
       >
         {stage === 'collapsing' ? (
           <div className="flex min-h-[300px] flex-col items-center justify-center text-center">
-            <span className="accent font-monoed text-[11px] uppercase tracking-[0.2em]">
+            <span className="accent font-monoed text-[14px] uppercase tracking-[0.2em]">
               integrity 0% — detaching
             </span>
             <h3 className="mt-4 font-display text-[clamp(2.2rem,7vw,4.5rem)] font-semibold uppercase leading-[0.9]">
@@ -128,7 +128,7 @@ export function Collapse({ genome, state, open, onClose }: Props) {
                   <button
                     type="button"
                     onClick={burn}
-                    className="accent-bg flex h-11 items-center gap-2 px-5 font-monoed text-[11px] font-medium uppercase tracking-[0.14em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85"
+                    className="accent-bg flex h-11 items-center gap-2 px-5 font-monoed text-[14px] font-medium uppercase tracking-[0.14em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85"
                   >
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
                       <path d="M12 2c1 4-4 5-4 10a4 4 0 0 0 8 0c0-2-1-3-1-3s3 1 3 5a6 6 0 0 1-12 0c0-6 5-8 6-12z" />
@@ -138,7 +138,7 @@ export function Collapse({ genome, state, open, onClose }: Props) {
                   <button
                     type="button"
                     onClick={onClose}
-                    className="hairline flex h-11 items-center px-5 font-monoed text-[11px] uppercase tracking-[0.14em] transition-colors duration-200 hover:border-[rgb(var(--accent-rgb))]"
+                    className="hairline flex h-11 items-center px-5 font-monoed text-[14px] uppercase tracking-[0.14em] transition-colors duration-200 hover:border-[rgb(var(--accent-rgb))]"
                   >
                     keep it alive
                   </button>
@@ -148,7 +148,7 @@ export function Collapse({ genome, state, open, onClose }: Props) {
                   <button
                     type="button"
                     onClick={rebirth}
-                    className="accent-bg flex h-11 items-center gap-2 px-5 font-monoed text-[11px] font-medium uppercase tracking-[0.14em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85"
+                    className="accent-bg flex h-11 items-center gap-2 px-5 font-monoed text-[14px] font-medium uppercase tracking-[0.14em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85"
                   >
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
                       <path d="M21 12a9 9 0 1 1-2.64-6.36" />
@@ -159,7 +159,7 @@ export function Collapse({ genome, state, open, onClose }: Props) {
                   <button
                     type="button"
                     onClick={onClose}
-                    className="hairline flex h-11 items-center px-5 font-monoed text-[11px] uppercase tracking-[0.14em] transition-colors duration-200 hover:border-[rgb(var(--accent-rgb))]"
+                    className="hairline flex h-11 items-center px-5 font-monoed text-[14px] uppercase tracking-[0.14em] transition-colors duration-200 hover:border-[rgb(var(--accent-rgb))]"
                   >
                     sit with the ashes
                   </button>
@@ -171,13 +171,13 @@ export function Collapse({ genome, state, open, onClose }: Props) {
             <div className="hairline-t mt-10 pt-6">
               <div className="label-mono mb-4">fossil record — {fossils.length} configuration{fossils.length === 1 ? '' : 's'} archived</div>
               {fossils.length === 0 ? (
-                <p className="font-monoed text-[11px] uppercase tracking-[0.12em] text-muted-warm">
+                <p className="font-monoed text-[14px] uppercase tracking-[0.12em] text-muted-warm">
                   no fossils yet — the first burn writes the first entry
                 </p>
               ) : (
                 <ul className="max-h-56 space-y-2 overflow-y-auto pr-2">
                   {fossils.map((f, i) => (
-                    <li key={i} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-monoed text-[11px] uppercase tracking-[0.1em] text-muted-warm">
+                    <li key={i} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-monoed text-[14px] uppercase tracking-[0.1em] text-muted-warm">
                       <span className="text-[rgb(var(--ink))]">#{String(f.v).padStart(4, '0')}</span>
                       <span className="accent">0x{f.g}</span>
                       <span>integrity {f.i}%</span>
@@ -191,7 +191,7 @@ export function Collapse({ genome, state, open, onClose }: Props) {
             </div>
 
             {genome.burned && (
-              <p className="mt-6 font-monoed text-[10px] uppercase tracking-[0.14em] text-muted-warm">
+              <p className="mt-6 font-monoed text-[14px] uppercase tracking-[0.14em] text-muted-warm">
                 this configuration is ash — rebirth is the only forward path
               </p>
             )}

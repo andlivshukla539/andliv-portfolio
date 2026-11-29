@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -7,8 +7,6 @@ import { Experience } from './components/Experience';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { GenomeCanvas, syncGenomeDrive } from './components/GenomeCanvas';
-import { GenomeHUD } from './components/GenomeHUD';
-import { Collapse } from './components/Collapse';
 import { initMutation, applyTheme } from './lib/mutation';
 import { PROJECTS } from './lib/content';
 import {
@@ -34,7 +32,6 @@ export default function App() {
   const genome = useSyncExternalStore(subscribeGenome, getGenome);
   const [progress, setProgress] = useState(0);
   const [night, setNight] = useState(() => isNightCorrupt());
-  const [collapseOpen, setCollapseOpen] = useState(false);
 
   useEffect(() => {
     applyTheme(state.theme);
@@ -121,27 +118,11 @@ export default function App() {
     };
   }, []);
 
-  const orderedProjects = useMemo(
-    () => state.projectOrder.map((i) => PROJECTS[i]),
-    [state],
-  );
-
   useReveal([state.visitNumber]);
-
-  const closeCollapse = useCallback(() => setCollapseOpen(false), []);
-
-  const decay = 1 - genome.integrity;
 
   return (
     <>
       <GenomeCanvas />
-
-      {/* integrity-driven corruption veil */}
-      <div
-        aria-hidden="true"
-        className="corrupt-veil pointer-events-none fixed inset-0 z-30"
-        style={{ opacity: Math.min(0.6, decay * 0.55 + (night ? 0.18 : 0)) }}
-      />
 
       {/* right-edge scroll rail */}
       <div className="fixed inset-y-0 right-0 z-40 hidden w-[3px] bg-[rgb(var(--ink)/0.08)] sm:block" aria-hidden="true">
@@ -151,30 +132,20 @@ export default function App() {
         />
       </div>
 
-      {/* in-flow content — the night-corrupt jitter is scoped to this
-          wrapper so it can never break position:fixed overlays */}
-      <div className="relative min-h-[100dvh]" data-corrupt={night ? 'night' : 'no'}>
+      <div className="relative min-h-[100dvh]">
         <Header
-          configLabel={`#${state.visitNumber} · ${state.theme.label} · gen ${state.generation}`}
+          configLabel={state.theme.label}
           night={night}
         />
         <main className="relative z-10">
-          <Hero state={state} projects={orderedProjects} genome={genome} />
+          <Hero state={state} projects={PROJECTS} genome={genome} />
           <About state={state} night={night} />
-          <Projects projects={orderedProjects} />
+          <Projects projects={PROJECTS} />
           <Experience />
           <Contact />
         </main>
-        <Footer
-          state={state}
-          genome={genome}
-          night={night}
-          onBurn={() => setCollapseOpen(true)}
-        />
+        <Footer state={state} />
       </div>
-
-      <GenomeHUD />
-      <Collapse genome={genome} state={state} open={collapseOpen} onClose={closeCollapse} />
     </>
   );
 }

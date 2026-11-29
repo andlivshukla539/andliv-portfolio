@@ -48,8 +48,8 @@ export function Projects({ projects }: { projects: Project[] }) {
               Things I&apos;ve <span className="accent">shipped</span>
             </h2>
           </div>
-          <p className="max-w-xs font-monoed text-[11px] uppercase leading-relaxed tracking-[0.12em] text-muted-warm">
-            order reshuffles on every visit — hover a line to inspect
+          <p className="max-w-xs font-monoed text-[14px] uppercase leading-relaxed tracking-[0.12em] text-muted-warm">
+            hover a project to preview — click to expand
           </p>
         </div>
 
@@ -67,8 +67,8 @@ export function Projects({ projects }: { projects: Project[] }) {
                 onClick={() => setOpenId(openId === p.id ? null : p.id)}
                 aria-expanded={openId === p.id}
               >
-                <span className="font-monoed text-[11px] text-muted-warm">{String(i + 1).padStart(2, '0')}</span>
-                <span className="font-monoed text-[11px] tracking-[0.1em]">
+                <span className="font-monoed text-[14px] text-muted-warm">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-monoed text-[14px] tracking-[0.1em]">
                   <span className={active === i ? 'accent' : 'text-muted-warm'}>{p.ticker}</span>{' '}
                   <span className="text-muted-warm">/{p.year}</span>
                 </span>
@@ -76,11 +76,11 @@ export function Projects({ projects }: { projects: Project[] }) {
                   <span className="italic transition-colors duration-200 group-hover:text-[rgb(var(--accent-rgb))]">
                     {p.title}
                   </span>
-                  <span className="ml-3 hidden align-middle font-monoed text-[11px] not-italic uppercase tracking-[0.12em] text-muted-warm md:inline">
+                  <span className="ml-3 hidden align-middle font-monoed text-[14px] not-italic uppercase tracking-[0.12em] text-muted-warm md:inline">
                     {p.role}
                   </span>
                 </span>
-                <span className="font-monoed text-[11px] uppercase tracking-[0.12em] text-muted-warm md:text-right">
+                <span className="font-monoed text-[14px] uppercase tracking-[0.12em] text-muted-warm md:text-right">
                   {p.stack.slice(0, 3).join(' · ')}
                 </span>
               </button>
@@ -98,7 +98,7 @@ export function Projects({ projects }: { projects: Project[] }) {
                       <button
                         type="button"
                         onClick={() => setSelected(p)}
-                        className="accent-bg px-5 py-2.5 font-monoed text-[11px] font-medium uppercase tracking-[0.14em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85"
+                        className="accent-bg px-5 py-2.5 font-monoed text-[14px] font-medium uppercase tracking-[0.14em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85"
                       >
                         Case study →
                       </button>
@@ -106,7 +106,7 @@ export function Projects({ projects }: { projects: Project[] }) {
                         href={p.repo}
                         target="_blank"
                         rel="noreferrer"
-                        className="hairline px-5 py-2.5 font-monoed text-[11px] uppercase tracking-[0.14em] transition-colors duration-200 hover:border-[rgb(var(--accent-rgb))] hover:text-[rgb(var(--accent-rgb))]"
+                        className="hairline px-5 py-2.5 font-monoed text-[14px] uppercase tracking-[0.14em] transition-colors duration-200 hover:border-[rgb(var(--accent-rgb))] hover:text-[rgb(var(--accent-rgb))]"
                       >
                         Source ↗
                       </a>
@@ -129,12 +129,12 @@ export function Projects({ projects }: { projects: Project[] }) {
         >
           {active !== null && (
             <div className="hairline bg-[rgb(var(--bg2))] p-5">
-              <div className="mb-2 flex items-center justify-between font-monoed text-[10px] uppercase tracking-[0.14em]">
+              <div className="mb-2 flex items-center justify-between font-monoed text-[14px] uppercase tracking-[0.14em]">
                 <span className="accent">{projects[active].ticker}</span>
                 <span className="text-muted-warm">{projects[active].year}</span>
               </div>
               <p className="font-serifed text-[15px] leading-snug">{projects[active].description}</p>
-              <div className="accent mt-4 font-monoed text-[10px] uppercase tracking-[0.14em]">
+              <div className="accent mt-4 font-monoed text-[14px] uppercase tracking-[0.14em]">
                 {projects[active].metric.value} {projects[active].metric.label}
               </div>
             </div>
@@ -157,7 +157,7 @@ export function Projects({ projects }: { projects: Project[] }) {
           >
             <div className="mb-6 flex items-start justify-between gap-6">
               <div>
-                <span className="font-monoed text-[10px] uppercase tracking-[0.16em] text-muted-warm">
+                <span className="font-monoed text-[14px] uppercase tracking-[0.16em] text-muted-warm">
                   {selected.ticker} · {selected.year} · {selected.role}
                 </span>
                 <h3 className="mt-2 font-display text-4xl font-semibold uppercase leading-none sm:text-5xl">
@@ -176,14 +176,14 @@ export function Projects({ projects }: { projects: Project[] }) {
 
             <p className="font-serifed text-lg leading-relaxed">{selected.longDescription}</p>
 
-            <div className="accent-bg mt-6 inline-block px-4 py-2 font-monoed text-[11px] font-medium uppercase tracking-[0.12em] text-[rgb(var(--bg))]">
+            <div className="accent-bg mt-6 inline-block px-4 py-2 font-monoed text-[14px] font-medium uppercase tracking-[0.12em] text-[rgb(var(--bg))]">
               {selected.metric.value} {selected.metric.label}
             </div>
 
             <ul className="mt-8 space-y-3">
               {selected.highlights.map((h, i) => (
                 <li key={i} className="flex gap-3 font-serifed text-[16px] leading-relaxed">
-                  <span className="accent mt-[2px] font-monoed text-[11px]">→</span>
+                  <span className="accent mt-[2px] font-monoed text-[14px]">→</span>
                   {h}
                 </li>
               ))}
@@ -191,7 +191,7 @@ export function Projects({ projects }: { projects: Project[] }) {
 
             <div className="mt-8 flex flex-wrap gap-2">
               {selected.stack.map((s) => (
-                <span key={s} className="hairline px-3 py-1.5 font-monoed text-[10px] uppercase tracking-[0.1em] text-muted-warm">
+                <span key={s} className="hairline px-3 py-1.5 font-monoed text-[14px] uppercase tracking-[0.1em] text-muted-warm">
                   {s}
                 </span>
               ))}
@@ -201,7 +201,7 @@ export function Projects({ projects }: { projects: Project[] }) {
               href={selected.repo}
               target="_blank"
               rel="noreferrer"
-              className="mt-8 inline-block font-monoed text-[12px] uppercase tracking-[0.14em] text-[rgb(var(--accent-rgb))] underline decoration-dotted underline-offset-4"
+              className="mt-8 inline-block font-monoed text-[14px] uppercase tracking-[0.14em] text-[rgb(var(--accent-rgb))] underline decoration-dotted underline-offset-4"
             >
               View source on GitHub ↗
             </a>

@@ -57,7 +57,7 @@ export function Contact() {
   )}&body=${encodeURIComponent(`${message}\n\n— ${name} (${email})`)}`;
 
   const inputCls =
-    'w-full hairline bg-transparent px-4 py-3.5 font-monoed text-[13px] text-[rgb(var(--ink))] placeholder:text-[rgb(var(--muted)/0.7)] transition-colors duration-200 focus:border-[rgb(var(--accent-rgb))] focus:outline-none';
+    'w-full hairline bg-transparent px-4 py-3.5 font-monoed text-[14px] text-[rgb(var(--ink))] placeholder:text-[rgb(var(--muted)/0.7)] transition-colors duration-200 focus:border-[rgb(var(--accent-rgb))] focus:outline-none';
 
   return (
     <section id="contact" className="hairline-t">
@@ -76,7 +76,7 @@ export function Contact() {
             inbox is a <em>well-protected endpoint</em>.
           </p>
 
-          <div className="mt-10 flex flex-col items-start gap-4 font-monoed text-[12px] uppercase tracking-[0.12em]">
+          <div className="mt-10 flex flex-col items-start gap-4 font-monoed text-[14px] uppercase tracking-[0.12em]">
             <a href={`mailto:${PROFILE.email}`} className="slide-link block w-fit text-muted-warm hover:text-[rgb(var(--ink))]">
               <span className="slide-inner">
                 <span>{PROFILE.email}</span>
@@ -102,7 +102,7 @@ export function Contact() {
         <div className="reveal">
           {status === 'sent' ? (
             <div className="hairline flex h-full min-h-[320px] flex-col items-start justify-center bg-[rgb(var(--bg2))] p-10">
-              <span className="accent font-monoed text-[11px] uppercase tracking-[0.16em]">200 OK</span>
+              <span className="accent font-monoed text-[14px] uppercase tracking-[0.16em]">200 OK</span>
               <h3 className="mt-3 font-display text-4xl font-semibold uppercase">Packet delivered</h3>
               <p className="mt-4 max-w-sm font-serifed text-lg leading-relaxed">
                 Your message passed the bucket. To actually land it in my inbox, fire it through
@@ -110,7 +110,7 @@ export function Contact() {
               </p>
               <a
                 href={mailto}
-                className="accent-bg mt-8 px-6 py-3 font-monoed text-[11px] font-medium uppercase tracking-[0.14em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85"
+                className="accent-bg mt-8 px-6 py-3 font-monoed text-[14px] font-medium uppercase tracking-[0.14em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85"
               >
                 Open mail app →
               </a>
@@ -122,14 +122,14 @@ export function Contact() {
                   setEmail('');
                   setMessage('');
                 }}
-                className="mt-4 font-monoed text-[11px] uppercase tracking-[0.14em] text-muted-warm underline decoration-dotted underline-offset-4 hover:text-[rgb(var(--ink))]"
+                className="mt-4 font-monoed text-[14px] uppercase tracking-[0.14em] text-muted-warm underline decoration-dotted underline-offset-4 hover:text-[rgb(var(--ink))]"
               >
                 send another
               </button>
             </div>
           ) : (
             <form onSubmit={submit} className="hairline bg-[rgb(var(--bg2))] p-6 sm:p-10" noValidate>
-              <div className="mb-6 flex items-center justify-between font-monoed text-[10px] uppercase tracking-[0.14em] text-muted-warm">
+              <div className="mb-6 flex items-center justify-between font-monoed text-[14px] uppercase tracking-[0.14em] text-muted-warm">
                 <span>
                   <span className="accent">POST</span> /api/contact
                 </span>
@@ -173,12 +173,12 @@ export function Contact() {
               </label>
 
               {fieldErr && (
-                <p className="mt-4 font-monoed text-[11px] uppercase tracking-[0.1em] text-[rgb(var(--accent-rgb))]" role="alert">
+                <p className="mt-4 font-monoed text-[14px] uppercase tracking-[0.1em] text-[rgb(var(--accent-rgb))]" role="alert">
                   400 — {fieldErr}
                 </p>
               )}
               {status === 'blocked' && (
-                <p className="mt-4 font-monoed text-[11px] uppercase tracking-[0.1em] text-[rgb(var(--accent-rgb))]" role="alert">
+                <p className="mt-4 font-monoed text-[14px] uppercase tracking-[0.1em] text-[rgb(var(--accent-rgb))]" role="alert">
                   429 too many requests — TrafficShield engaged. retry in {retryIn}s
                 </p>
               )}
@@ -186,7 +186,7 @@ export function Contact() {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="accent-bg mt-6 w-full px-6 py-4 font-monoed text-[12px] font-medium uppercase tracking-[0.16em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85 disabled:opacity-60 sm:w-auto"
+                className="accent-bg mt-6 w-full px-6 py-4 font-monoed text-[14px] font-medium uppercase tracking-[0.16em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85 disabled:opacity-60 sm:w-auto"
               >
                 {status === 'sending' ? 'transmitting…' : 'transmit →'}
               </button>
