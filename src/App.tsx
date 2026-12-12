@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -6,7 +6,9 @@ import { Projects } from './components/Projects';
 import { Experience } from './components/Experience';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
-import { GenomeCanvas, syncGenomeDrive } from './components/GenomeCanvas';
+import { syncGenomeDrive } from './lib/genomeDrive';
+import { GenomeHUD } from './components/GenomeHUD';
+import { Collapse } from './components/Collapse';
 import { initMutation, applyTheme } from './lib/mutation';
 import { PROJECTS } from './lib/content';
 import {
@@ -27,11 +29,19 @@ import {
   resetIntegrityWarning,
 } from './lib/audio';
 
+/* three.js is ~600 kB: load the organism after first paint instead of inside
+   the entry chunk */
+const GenomeCanvas = lazy(() =>
+  import('./components/GenomeCanvas').then((m) => ({ default: m.GenomeCanvas })),
+);
+
 export default function App() {
   const [state] = useState(() => initMutation());
   const genome = useSyncExternalStore(subscribeGenome, getGenome);
   const [progress, setProgress] = useState(0);
   const [night, setNight] = useState(() => isNightCorrupt());
+  /* the burn ritual overlay — opened from the footer */
+  const [burnOpen, setBurnOpen] = useState(false);
 
   useEffect(() => {
     applyTheme(state.theme);
@@ -122,7 +132,17 @@ export default function App() {
 
   return (
     <>
-      <GenomeCanvas />
+      <Suspense fallback={null}>
+        <GenomeCanvas />
+      </Suspense>
+      <GenomeHUD />
+
+      <Collapse
+        genome={genome}
+        state={state}
+        open={burnOpen}
+        onClose={() => setBurnOpen(false)}
+      />
 
       {/* right-edge scroll rail */}
       <div className="fixed inset-y-0 right-0 z-40 hidden w-[3px] bg-[rgb(var(--ink)/0.08)] sm:block" aria-hidden="true">
@@ -139,12 +159,12 @@ export default function App() {
         />
         <main className="relative z-10">
           <Hero state={state} projects={PROJECTS} genome={genome} />
-          <About state={state} night={night} />
+          <About />
           <Projects projects={PROJECTS} />
           <Experience />
           <Contact />
         </main>
-        <Footer state={state} />
+        <Footer state={state} onBurn={() => setBurnOpen(true)} />
       </div>
     </>
   );

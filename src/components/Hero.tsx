@@ -32,15 +32,9 @@ export function Hero({ state, projects }: HeroProps) {
           }
         >
           <h1 data-clearzone className="font-display font-semibold uppercase leading-[0.86] tracking-[-0.02em]">
+            <span className="block text-[clamp(3.4rem,13vw,12.5rem)]">Andliv</span>
             <span
-              className="block text-[clamp(3.4rem,13vw,12.5rem)]"
-              style={v === 'split' ? { transform: `translateX(${(state.chaos * 4).toFixed(2)}vw)` } : undefined}
-            >
-              Andliv
-            </span>
-            <span
-              className="block text-[clamp(3.4rem,13vw,12.5rem)] text-[rgb(var(--ink))]"
-              style={v === 'split' ? { transform: `translateX(${(state.chaos * -6).toFixed(2)}vw)`, color: 'rgb(var(--accent-rgb))' } : undefined}
+              className={`block text-[clamp(3.4rem,13vw,12.5rem)] ${v === 'split' ? 'text-[rgb(var(--accent-rgb))]' : 'text-[rgb(var(--ink))]'}`}
             >
               Shukla
             </span>

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { subscribeGenome, getGenome } from '../lib/genome';
+import { drive } from '../lib/genomeDrive';
 import type { MutationState } from '../lib/mutation';
 
 /* Fixed full-viewport particle organism. Three formations (helix / knot /
@@ -11,27 +12,6 @@ import type { MutationState } from '../lib/mutation';
    rectangles of the page's key text blocks (elements marked data-clearzone)
    and feeds them to the point shader, which fades any particle drifting
    behind the words — the genome visibly parts around the content. */
-
-interface Drive {
-  integrity: number;
-  burning: boolean;
-  burned: boolean;
-  accent: string;
-  chaos: number;
-}
-
-const drive: Drive = {
-  integrity: 1,
-  burning: false,
-  burned: false,
-  accent: '#f40c3f',
-  chaos: 0.5,
-};
-
-export function syncGenomeDrive(state: MutationState): void {
-  drive.accent = state.theme.accent;
-  drive.chaos = state.chaos;
-}
 
 const MAX_ZONES = 12;
 

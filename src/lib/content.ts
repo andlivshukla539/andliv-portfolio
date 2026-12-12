@@ -161,16 +161,15 @@ export const EXPERIENCE: ExperienceItem[] = [
 
 export interface SkillSector {
   name: string;
-  share: number; // 0..100 allocation
   items: string[];
 }
 
 export const SKILLS: SkillSector[] = [
-  { name: 'Languages', share: 32, items: ['Java', 'C++', 'Python', 'JavaScript (ES6+)', 'TypeScript', 'Dart'] },
-  { name: 'Backend & Queues', share: 26, items: ['Next.js', 'Node.js', 'Express.js', 'Fastify', 'BullMQ', 'Inngest'] },
-  { name: 'Databases & Cache', share: 20, items: ['PostgreSQL', 'Prisma ORM', 'MySQL', 'MongoDB', 'Firestore', 'Hive', 'Redis'] },
-  { name: 'Frontend & Mobile', share: 12, items: ['React', 'Next.js', 'Flutter'] },
-  { name: 'Cloud, Auth & AI', share: 10, items: ['Docker', 'Vercel', 'Gemini API', 'Better Auth', 'Firebase Auth'] },
+  { name: 'Languages', items: ['Java', 'C++', 'Python', 'JavaScript (ES6+)', 'TypeScript', 'Dart'] },
+  { name: 'Backend & Queues', items: ['Next.js', 'Node.js', 'Express.js', 'Fastify', 'BullMQ', 'Inngest'] },
+  { name: 'Databases & Cache', items: ['PostgreSQL', 'Prisma ORM', 'MySQL', 'MongoDB', 'Firestore', 'Hive', 'Redis'] },
+  { name: 'Frontend & Mobile', items: ['React', 'Next.js', 'Flutter'] },
+  { name: 'Cloud, Auth & AI', items: ['Docker', 'Vercel', 'Gemini API', 'Better Auth', 'Firebase Auth'] },
 ];
 
 export const GREETINGS = [

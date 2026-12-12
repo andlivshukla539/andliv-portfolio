@@ -15,9 +15,9 @@ record, and rebirth loads the next one. Between 23:00 and 06:00 the site enters
 
 Demonstrate full-stack and systems-engineering skills *through the site itself*:
 the mutation engine (seeded PRNG + localStorage), the genome entropy stream,
-the integrity decay model, the token-bucket rate limiter on the contact form
-(the same algorithm family as the TrafficShield project), and the console-style
-boot log are all working code, not decoration.
+the integrity decay model, the burn ritual and fossil record, and the
+console-style boot log are all working code, not decoration. The contact form
+sends nothing itself: it builds the message and hands over a `mailto:` link.
 
 ## Signature mechanics
 
@@ -47,7 +47,6 @@ boot log are all working code, not decoration.
 - `index.html` — pre-paint inline script applies the visit's theme + formation
 - `src/lib/mutation.ts` — mulberry32 PRNG, visit counting, configuration, `forceMutation()`
 - `src/lib/genome.ts` — entropy stream, FNV-1a genome, integrity decay, fossils, night window
-- `src/lib/ratelimit.ts` — token bucket: 3 messages, 1 token per 20s refill
 - `src/lib/audio.ts` — the sonic genome: a generative Web Audio soundscape
   (detuned drone + breath noise with slow LFOs) whose mood tracks genome
   integrity and night-corrupt mode; ritual stings for mutate / burn / rebirth;
@@ -76,7 +75,7 @@ configuration.
 Seeded deterministic mutation · incremental FNV-1a entropy hashing ·
 integrity-driven content erosion · Three.js particle formation with
 scroll-morph, decay scatter and explosion · pre-paint theme application ·
-token-bucket rate limiting · randomized-delay console typing · cursor-follow
+`mailto:` handoff for the contact form · randomized-delay console typing · cursor-follow
 floating preview (lerped rAF loop) · text-slide hover links · scroll reveals
 gated behind a JS flag (content never hidden without JS) · leetspeak glitch
 with localStorage-free session timing · full `prefers-reduced-motion` support ·

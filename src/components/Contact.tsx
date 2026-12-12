@@ -1,23 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { PROFILE } from '../lib/content';
-import { tryConsume } from '../lib/ratelimit';
 import { confirmChord, errorBuzz } from '../lib/audio';
+import { ResumeLink } from './ResumeLink';
 
-type Status = 'idle' | 'sending' | 'blocked' | 'sent' | 'error';
+type Status = 'idle' | 'ready';
 
 export function Contact() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<Status>('idle');
-  const [retryIn, setRetryIn] = useState(0);
   const [fieldErr, setFieldErr] = useState('');
-
-  useEffect(() => {
-    if (retryIn <= 0) return;
-    const t = window.setTimeout(() => setRetryIn((s) => Math.max(0, s - 1)), 1000);
-    return () => window.clearTimeout(t);
-  }, [retryIn]);
 
   const validate = (): boolean => {
     if (!name.trim() || !email.trim() || !message.trim()) {
@@ -38,18 +31,10 @@ export function Contact() {
       errorBuzz();
       return;
     }
-    const r = tryConsume();
-    if (!r.allowed) {
-      setStatus('blocked');
-      setRetryIn(Math.ceil(r.retryAfterMs / 1000));
-      errorBuzz();
-      return;
-    }
-    setStatus('sending');
-    window.setTimeout(() => {
-      setStatus('sent');
-      confirmChord();
-    }, 700);
+    /* nothing is sent from here: the panel hands over a real mailto link, so a
+       blocked or missing mail client can never be reported as a success */
+    confirmChord();
+    setStatus('ready');
   };
 
   const mailto = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
@@ -77,6 +62,12 @@ export function Contact() {
           </p>
 
           <div className="mt-10 flex flex-col items-start gap-4 font-monoed text-[14px] uppercase tracking-[0.12em]">
+            <ResumeLink className="slide-link block w-fit text-[rgb(var(--accent-rgb))] hover:text-[rgb(var(--ink))]">
+              <span className="slide-inner">
+                <span>résumé ↓</span>
+                <span aria-hidden="true">résumé ↓</span>
+              </span>
+            </ResumeLink>
             <a href={`mailto:${PROFILE.email}`} className="slide-link block w-fit text-muted-warm hover:text-[rgb(var(--ink))]">
               <span className="slide-inner">
                 <span>{PROFILE.email}</span>
@@ -100,19 +91,26 @@ export function Contact() {
         </div>
 
         <div className="reveal">
-          {status === 'sent' ? (
+          {status === 'ready' ? (
             <div className="hairline flex h-full min-h-[320px] flex-col items-start justify-center bg-[rgb(var(--bg2))] p-10">
-              <span className="accent font-monoed text-[14px] uppercase tracking-[0.16em]">200 OK</span>
-              <h3 className="mt-3 font-display text-4xl font-semibold uppercase">Packet delivered</h3>
+              <span className="accent font-monoed text-[14px] uppercase tracking-[0.16em]">mailto · not sent</span>
+              <h3 className="mt-3 font-display text-4xl font-semibold uppercase">Your message is ready</h3>
               <p className="mt-4 max-w-sm font-serifed text-lg leading-relaxed">
-                Your message passed the bucket. To actually land it in my inbox, fire it through
-                your mail client:
+                This page cannot send mail. The button opens the message in your mail app — press
+                send there. If nothing opens, write to{' '}
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="accent underline decoration-dotted underline-offset-4"
+                >
+                  {PROFILE.email}
+                </a>
+                .
               </p>
               <a
                 href={mailto}
                 className="accent-bg mt-8 px-6 py-3 font-monoed text-[14px] font-medium uppercase tracking-[0.14em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85"
               >
-                Open mail app →
+                open mail app →
               </a>
               <button
                 type="button"
@@ -124,16 +122,16 @@ export function Contact() {
                 }}
                 className="mt-4 font-monoed text-[14px] uppercase tracking-[0.14em] text-muted-warm underline decoration-dotted underline-offset-4 hover:text-[rgb(var(--ink))]"
               >
-                send another
+                write another
               </button>
             </div>
           ) : (
             <form onSubmit={submit} className="hairline bg-[rgb(var(--bg2))] p-6 sm:p-10" noValidate>
               <div className="mb-6 flex items-center justify-between font-monoed text-[14px] uppercase tracking-[0.14em] text-muted-warm">
                 <span>
-                  <span className="accent">POST</span> /api/contact
+                  <span className="accent">TO</span> / {PROFILE.email}
                 </span>
-                <span title="Token bucket: 3 messages, refills 1 per 20s">bucket: 3 · 20s refill</span>
+                <span>opens your mail app</span>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
@@ -177,18 +175,11 @@ export function Contact() {
                   400 — {fieldErr}
                 </p>
               )}
-              {status === 'blocked' && (
-                <p className="mt-4 font-monoed text-[14px] uppercase tracking-[0.1em] text-[rgb(var(--accent-rgb))]" role="alert">
-                  429 too many requests — TrafficShield engaged. retry in {retryIn}s
-                </p>
-              )}
-
               <button
                 type="submit"
-                disabled={status === 'sending'}
-                className="accent-bg mt-6 w-full px-6 py-4 font-monoed text-[14px] font-medium uppercase tracking-[0.16em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85 disabled:opacity-60 sm:w-auto"
+                className="accent-bg mt-6 w-full px-6 py-4 font-monoed text-[14px] font-medium uppercase tracking-[0.16em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85 sm:w-auto"
               >
-                {status === 'sending' ? 'transmitting…' : 'transmit →'}
+                compose message →
               </button>
             </form>
           )}

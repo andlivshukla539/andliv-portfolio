@@ -1,6 +1,7 @@
 import { PROFILE } from '../lib/content';
 import { forceMutation } from '../lib/mutation';
 import { tick, mutateSting } from '../lib/audio';
+import { ResumeLink } from './ResumeLink';
 
 const NAV = [
   { label: 'About', href: '#about' },
@@ -42,6 +43,14 @@ export function Header({ configLabel }: { configLabel: string; night?: boolean }
             <span className="pulse-dot" aria-hidden="true" />
             open to work
           </span>
+          <ResumeLink className="hairline hidden h-9 items-center gap-2 px-3 font-monoed text-[14px] uppercase tracking-[0.14em] transition-colors duration-200 hover:border-[rgb(var(--accent-rgb))] hover:text-[rgb(var(--accent-rgb))] sm:flex">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="M7 11l5 5 5-5" />
+              <path d="M4 20h16" />
+            </svg>
+            résumé
+          </ResumeLink>
           <button
             type="button"
             onClick={() => {
@@ -74,6 +83,10 @@ export function Header({ configLabel }: { configLabel: string; night?: boolean }
             {n.label}
           </a>
         ))}
+        <ResumeLink className="whitespace-nowrap font-monoed text-[14px] uppercase tracking-[0.16em] text-[rgb(var(--accent-rgb))]">
+          <span className="mr-1">/</span>
+          résumé ↓
+        </ResumeLink>
       </nav>
     </header>
   );

@@ -25,6 +25,11 @@ interface Fossil {
   d: number;
 }
 
+const BTN_PRIMARY =
+  'accent-bg flex h-11 items-center gap-2 px-5 font-monoed text-[14px] font-medium uppercase tracking-[0.14em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85';
+const BTN_GHOST =
+  'hairline flex h-11 items-center px-5 font-monoed text-[14px] uppercase tracking-[0.14em] transition-colors duration-200 hover:border-[rgb(var(--accent-rgb))]';
+
 export function Collapse({ genome, state, open, onClose }: Props) {
   const [fossils, setFossils] = useState<Fossil[]>(() => readFossils());
   /* a configuration that was burned in a previous session opens
@@ -32,6 +37,16 @@ export function Collapse({ genome, state, open, onClose }: Props) {
   const [stage, setStage] = useState<'idle' | 'collapsing' | 'ashes'>(() =>
     genome.burned ? 'ashes' : 'idle',
   );
+
+  /* the page keeps scrolling behind the overlay otherwise */
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -128,7 +143,7 @@ export function Collapse({ genome, state, open, onClose }: Props) {
                   <button
                     type="button"
                     onClick={burn}
-                    className="accent-bg flex h-11 items-center gap-2 px-5 font-monoed text-[14px] font-medium uppercase tracking-[0.14em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85"
+                    className={BTN_PRIMARY}
                   >
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
                       <path d="M12 2c1 4-4 5-4 10a4 4 0 0 0 8 0c0-2-1-3-1-3s3 1 3 5a6 6 0 0 1-12 0c0-6 5-8 6-12z" />
@@ -138,7 +153,7 @@ export function Collapse({ genome, state, open, onClose }: Props) {
                   <button
                     type="button"
                     onClick={onClose}
-                    className="hairline flex h-11 items-center px-5 font-monoed text-[14px] uppercase tracking-[0.14em] transition-colors duration-200 hover:border-[rgb(var(--accent-rgb))]"
+                    className={BTN_GHOST}
                   >
                     keep it alive
                   </button>
@@ -148,7 +163,7 @@ export function Collapse({ genome, state, open, onClose }: Props) {
                   <button
                     type="button"
                     onClick={rebirth}
-                    className="accent-bg flex h-11 items-center gap-2 px-5 font-monoed text-[14px] font-medium uppercase tracking-[0.14em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85"
+                    className={BTN_PRIMARY}
                   >
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
                       <path d="M21 12a9 9 0 1 1-2.64-6.36" />
@@ -159,7 +174,7 @@ export function Collapse({ genome, state, open, onClose }: Props) {
                   <button
                     type="button"
                     onClick={onClose}
-                    className="hairline flex h-11 items-center px-5 font-monoed text-[14px] uppercase tracking-[0.14em] transition-colors duration-200 hover:border-[rgb(var(--accent-rgb))]"
+                    className={BTN_GHOST}
                   >
                     sit with the ashes
                   </button>
