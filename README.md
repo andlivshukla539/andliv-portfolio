@@ -8,21 +8,20 @@ hero layout, project order, greeting, particle formation). Every visitor is a
 configuration's **integrity**. Words rot, particles tear out of formation,
 scanline corruption rises. When the configuration has had its life, you can
 **burn it**: the genome explodes, the configuration is archived to a fossil
-record, and rebirth loads the next one. Between 23:00 and 06:00 the site enters
-**night-corrupt** mode — glitching leetspeak, jitter, flicker.
+record, and rebirth loads the next one.
 
 ## Goal
 
 Demonstrate full-stack and systems-engineering skills *through the site itself*:
 the mutation engine (seeded PRNG + localStorage), the genome entropy stream,
-the integrity decay model, the burn ritual and fossil record, and the
-console-style boot log are all working code, not decoration. The contact form
+the integrity decay model, and the burn ritual and fossil record are all working
+code, not decoration. The contact form
 sends nothing itself: it builds the message and hands over a `mailto:` link.
 
 ## Signature mechanics
 
 - **Seeded mutation** — mulberry32 PRNG over the visit number: theme (signal /
-  aqua / amber / volt), hero layout (left / center / split), project order,
+  aqua / amber / volt / cobalt), hero layout (left / center / split), project order,
   greeting, chaos factor, particle formation (helix / knot / lattice). Applied
   pre-paint so there is no flash of the previous configuration.
 - **Visitor genome** — every pointer move, scroll, click and keystroke mutates
@@ -35,8 +34,10 @@ sends nothing itself: it builds the message and hands over a `mailto:` link.
   the configuration (visit #, genome, integrity, mutation count, theme, date)
   and offers rebirth into the next configuration. Fossils persist across visits.
 - **Generations** — every 6 visits the organism evolves to a new generation.
-- **Night corrupt** — 23:00–06:00 local: leetspeak glitch words, page jitter,
-  flicker, heavier veil.
+- **Night corrupt** — 23:00–06:00 local: decorative ticker words slip into
+  leetspeak, a denser scanline veil drifts over the page, and the header shows
+  a flickering `night` label. Clear-zone text (name, role, contact) never
+  glitches. Add `?night=1` or `?night=0` to the URL to force it on or off.
 - **Three.js genome canvas** — 2,400-point particle organism (double helix with
   rungs, torus knot, or lattice per configuration) that morphs toward a
   scattered cloud with scroll, tears apart as integrity falls, and explodes on
@@ -47,14 +48,14 @@ sends nothing itself: it builds the message and hands over a `mailto:` link.
 - `index.html` — pre-paint inline script applies the visit's theme + formation
 - `src/lib/mutation.ts` — mulberry32 PRNG, visit counting, configuration, `forceMutation()`
 - `src/lib/genome.ts` — entropy stream, FNV-1a genome, integrity decay, fossils, night window
-- `src/lib/audio.ts` — the sonic genome: a generative Web Audio soundscape
-  (detuned drone + breath noise with slow LFOs) whose mood tracks genome
-  integrity and night-corrupt mode; ritual stings for mutate / burn / rebirth;
-  console keystroke clacks; hover/confirm/error ticks; footer sound switch
+- `src/lib/audio.ts` — the sonic genome: ritual stings for mutate / burn / rebirth;
+  hover/confirm/error ticks; an integrity warning; sound is on by default and
+  the switch lives in the header
 - `src/lib/content.ts` — all portfolio content (projects, experience, skills)
 - `src/components/` — Header, Hero (3 layout variants), About (word erosion),
   Projects (typographic stream + cursor-follow preview + case-study modal),
-  Experience, Contact, Footer (burn ritual entry), GenomeCanvas, GenomeHUD, Collapse
+  Experience, Contact, Footer (burn ritual entry), GenomeCanvas (lazy chunk),
+  GenomeHUD, Collapse, ResumeLink
 - `src/hooks/useReveal.ts` — IntersectionObserver scroll reveals
 - `src/hooks/useGlitch.ts` — night-corrupt leetspeak flicker
 
@@ -75,8 +76,9 @@ configuration.
 Seeded deterministic mutation · incremental FNV-1a entropy hashing ·
 integrity-driven content erosion · Three.js particle formation with
 scroll-morph, decay scatter and explosion · pre-paint theme application ·
-`mailto:` handoff for the contact form · randomized-delay console typing · cursor-follow
+`mailto:` handoff for the contact form · cursor-follow
 floating preview (lerped rAF loop) · text-slide hover links · scroll reveals
 gated behind a JS flag (content never hidden without JS) · leetspeak glitch
-with localStorage-free session timing · full `prefers-reduced-motion` support ·
+words and a drifting scanline veil between 23:00 and 06:00 ·
+full `prefers-reduced-motion` support ·
 375/768/1024/1440 responsive.

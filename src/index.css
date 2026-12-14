@@ -214,15 +214,21 @@
     mix-blend-mode: screen;
   }
 
-  /* ---- night corruption ---- */
-  [data-corrupt='night'] {
-    animation: corrupt-jitter 7s steps(1) infinite;
+  /* ---- night corruption (23:00–06:00, or ?night=1) ---- */
+  .night-veil {
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgb(var(--ink) / 0.05) 0px,
+      rgb(var(--ink) / 0.05) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    mix-blend-mode: screen;
+    animation: night-scan 5.5s steps(60) infinite;
   }
-  @keyframes corrupt-jitter {
-    0%, 91%, 100% { transform: none; filter: none; }
-    92% { transform: translateX(1px) skewX(0.15deg); filter: contrast(1.15); }
-    94% { transform: translateX(-1px); }
-    96% { transform: skewX(-0.12deg); filter: contrast(1); }
+  @keyframes night-scan {
+    from { transform: translateY(0); }
+    to { transform: translateY(3px); }
   }
   .night-flicker {
     color: rgb(var(--accent-rgb));
@@ -279,5 +285,7 @@
       transition: none;
     }
     .slide-link > .slide-inner { transition: none; }
+    .night-veil { animation: none; }
+    .night-flicker { animation: none; }
   }
 }

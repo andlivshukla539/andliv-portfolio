@@ -35,7 +35,6 @@ export function setAudioEnabled(on: boolean): void {
     master.gain.cancelScheduledValues(t);
     master.gain.setTargetAtTime(on ? 1 : 0, t, 0.08);
   }
-  if (!on) stopAmbient();
 }
 
 export function isAudioEnabled(): boolean {
@@ -269,18 +268,6 @@ export function errorBuzz(): void {
   noiseBurst(0.18, 0.03, 500, 'lowpass', 180);
 }
 
-/* ---------- sonic genome: ambient (disabled — interaction sounds only) ---------- */
-
-interface Mood {
-  integrity: number;
-  night: boolean;
-}
-
-export function startAmbient(): void { /* disabled */ }
-export function stopAmbient(): void { /* disabled */ }
-
-export function setMood(_mood: Mood): void { /* no ambient to update */ }
-
 /* ---------- ritual stings ---------- */
 
 export function mutateSting(): void {
@@ -312,16 +299,6 @@ export function rebirthChime(): void {
       pan,
     });
   });
-}
-
-/* Crisp mechanical/terminal keystroke — short filtered noise click + soft body. */
-let lastClack = 0;
-export function keyClack(): void {
-  const now = performance.now();
-  if (now - lastClack < 45) return;
-  lastClack = now;
-  noiseBurst(0.018, 0.028, 2200 + Math.random() * 700, 'bandpass');
-  tone({ freq: 320 + Math.random() * 80, dur: 0.015, gain: 0.01, type: 'triangle', attack: 0.002 });
 }
 
 let warned = false;

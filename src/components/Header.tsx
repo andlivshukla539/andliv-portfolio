@@ -10,7 +10,7 @@ const NAV = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export function Header({ configLabel }: { configLabel: string; night?: boolean }) {
+export function Header({ configLabel, night = false }: { configLabel: string; night?: boolean }) {
   return (
     <header className="fixed inset-x-0 top-0 z-40 hairline-b bg-[rgb(var(--bg))]/90 backdrop-blur-sm">
       <div className="mx-auto flex h-14 max-w-[1500px] items-center justify-between gap-4 px-4 sm:px-8">
@@ -39,6 +39,14 @@ export function Header({ configLabel }: { configLabel: string; night?: boolean }
         </nav>
 
         <div className="flex items-center gap-4">
+          {night && (
+            <span
+              className="night-flicker hidden font-monoed text-[14px] uppercase tracking-[0.14em] sm:flex"
+              title="Night corrupt: the page misbehaves between 23:00 and 06:00"
+            >
+              night
+            </span>
+          )}
           <span className="hidden items-center gap-2 font-monoed text-[14px] uppercase tracking-[0.14em] text-muted-warm sm:flex">
             <span className="pulse-dot" aria-hidden="true" />
             open to work

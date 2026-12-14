@@ -23,7 +23,6 @@ import { useReveal } from './hooks/useReveal';
 import {
   unlockAudio,
   loadAudioPref,
-  setMood,
   setAudioSleep,
   integrityWarning,
   resetIntegrityWarning,
@@ -39,6 +38,7 @@ export default function App() {
   const [state] = useState(() => initMutation());
   const genome = useSyncExternalStore(subscribeGenome, getGenome);
   const [progress, setProgress] = useState(0);
+  /* night corruption — the page misbehaves between 23:00 and 06:00 */
   const [night, setNight] = useState(() => isNightCorrupt());
   /* the burn ritual overlay — opened from the footer */
   const [burnOpen, setBurnOpen] = useState(false);
@@ -56,12 +56,11 @@ export default function App() {
     return () => window.removeEventListener('pointerdown', unlock);
   }, [state]);
 
-  /* the soundscape tracks the organism's health and the hour */
+  /* the soundscape tracks the organism's health */
   useEffect(() => {
-    setMood({ integrity: genome.integrity, night });
     integrityWarning(genome.integrity);
     if (genome.integrity > 0.6) resetIntegrityWarning();
-  }, [genome.integrity, night]);
+  }, [genome.integrity]);
 
   /* the organism sleeps while the tab is hidden */
   useEffect(() => {
@@ -105,9 +104,16 @@ export default function App() {
     };
   }, []);
 
-  /* night corruption window check */
+  /* night corruption: a live clock check, plus the root flag the CSS hangs on */
   useEffect(() => {
-    const iv = window.setInterval(() => setNight(isNightCorrupt()), 30_000);
+    const apply = () => {
+      const on = isNightCorrupt();
+      setNight(on);
+      if (on) document.documentElement.dataset.corrupt = 'night';
+      else delete document.documentElement.dataset.corrupt;
+    };
+    apply();
+    const iv = window.setInterval(apply, 30_000);
     return () => window.clearInterval(iv);
   }, []);
 
@@ -137,6 +143,11 @@ export default function App() {
       </Suspense>
       <GenomeHUD />
 
+      {/* denser scanline veil during the night window */}
+      {night && (
+        <div className="night-veil pointer-events-none fixed inset-0 z-30" aria-hidden="true" />
+      )}
+
       <Collapse
         genome={genome}
         state={state}
@@ -153,12 +164,9 @@ export default function App() {
       </div>
 
       <div className="relative min-h-[100dvh]">
-        <Header
-          configLabel={state.theme.label}
-          night={night}
-        />
+        <Header configLabel={state.theme.label} night={night} />
         <main className="relative z-10">
-          <Hero state={state} projects={PROJECTS} genome={genome} />
+          <Hero state={state} projects={PROJECTS} night={night} />
           <About />
           <Projects projects={PROJECTS} />
           <Experience />

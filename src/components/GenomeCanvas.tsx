@@ -300,7 +300,7 @@ export function GenomeCanvas() {
       renderer.render(scene, cam);
     };
 
-    let t0 = performance.now();
+    const t0 = performance.now();
 
     if (reduced) {
       /* one dignified still frame, no loop */

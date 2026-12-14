@@ -1,14 +1,21 @@
 import { PROFILE, TICKER_ITEMS, type Project } from '../lib/content';
-import type { GenomeState } from '../lib/genome';
 import type { MutationState } from '../lib/mutation';
+import { useGlitch } from '../hooks/useGlitch';
 
 interface HeroProps {
   state: MutationState;
   projects: Project[];
-  genome?: GenomeState;
+  night?: boolean;
 }
 
-export function Hero({ state, projects }: HeroProps) {
+/* decorative ticker words dissolve into leetspeak during the night window;
+   clear-zone text (name, role, contact) never glitches */
+function TickerWord({ text, active }: { text: string; active: boolean }) {
+  const out = useGlitch(text, active);
+  return <>{out}</>;
+}
+
+export function Hero({ state, projects, night = false }: HeroProps) {
   const featured = projects[0];
   const v = state.variant;
 
@@ -70,7 +77,9 @@ export function Hero({ state, projects }: HeroProps) {
               <span key={k} className="flex shrink-0 items-center">
                 {TICKER_ITEMS.map((t, i) => (
                   <span key={i} className="flex items-center font-monoed text-[14px] uppercase tracking-[0.18em] text-muted-warm">
-                    <span className="px-6">{t}</span>
+                    <span className="px-6">
+                      <TickerWord text={t} active={night} />
+                    </span>
                     <span className="accent">✦</span>
                   </span>
                 ))}
