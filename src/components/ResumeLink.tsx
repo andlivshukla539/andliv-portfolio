@@ -16,7 +16,12 @@ const HREF = Object.values(PDFS)[0];
 export function ResumeLink({ className, children }: { className?: string; children: ReactNode }) {
   if (!HREF) return null;
   return (
-    <a href={HREF} download className={className} title="Download résumé (PDF)">
+    <a
+      href={HREF}
+      download="Andliv_Shukla_Resume.pdf"
+      className={className}
+      title="Download résumé (PDF)"
+    >
       {children}
     </a>
   );
