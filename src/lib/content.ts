@@ -195,7 +195,9 @@ export const PROFILE = {
   tagline: 'B.Tech IT student building full-stack, distributed backend, and cross-platform mobile apps.',
   location: 'Ghaziabad, India',
   email: 'andlivshukla72@gmail.com',
-  phone: '+91 7754824492',
+  phone: '+91 77548 24492',
+  whatsapp: 'https://wa.me/917754824492',
   github: 'https://github.com/andlivshukla539',
-  linkedin: 'https://www.linkedin.com/in/andliv-shukla',
+  linkedin: 'https://www.linkedin.com/in/andliv-shukla/',
+  website: 'https://andliv.vercel.app',
 };

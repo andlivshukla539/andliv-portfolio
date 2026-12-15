@@ -3,38 +3,70 @@ import { PROFILE } from '../lib/content';
 import { confirmChord, errorBuzz } from '../lib/audio';
 import { ResumeLink } from './ResumeLink';
 
-type Status = 'idle' | 'ready';
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
 
 export function Contact() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [botcheck, setBotcheck] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
   const [fieldErr, setFieldErr] = useState('');
 
   const validate = (): boolean => {
     if (!name.trim() || !email.trim() || !message.trim()) {
-      setFieldErr('all fields required — the bucket rejects empty packets');
+      setFieldErr('all fields required — please fill in name, email, and message');
       return false;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setFieldErr('that email would not survive validation on my APIs either');
+      setFieldErr('please enter a valid email address');
       return false;
     }
     setFieldErr('');
     return true;
   };
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === 'sending') return;
     if (!validate()) {
       errorBuzz();
       return;
     }
-    /* nothing is sent from here: the panel hands over a real mailto link, so a
-       blocked or missing mail client can never be reported as a success */
-    confirmChord();
-    setStatus('ready');
+    if (!WEB3FORMS_KEY) {
+      errorBuzz();
+      setFieldErr('contact form is not configured yet (missing VITE_WEB3FORMS_KEY)');
+      setStatus('error');
+      return;
+    }
+
+    setStatus('sending');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+          subject: `Portfolio contact — ${name.trim()}`,
+          botcheck,
+        }),
+      });
+      const data = (await res.json()) as { success?: boolean; message?: string };
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || 'Failed to send message');
+      }
+      confirmChord();
+      setStatus('sent');
+    } catch (err) {
+      errorBuzz();
+      setFieldErr(err instanceof Error ? err.message : 'failed to send message — try email directly');
+      setStatus('error');
+    }
   };
 
   const mailto = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
@@ -86,32 +118,25 @@ export function Contact() {
                 <span aria-hidden="true">github ↗</span>
               </span>
             </a>
+            <a href={PROFILE.whatsapp} target="_blank" rel="noreferrer" className="slide-link block w-fit text-muted-warm hover:text-[rgb(var(--ink))]">
+              <span className="slide-inner">
+                <span>whatsapp ↗</span>
+                <span aria-hidden="true">whatsapp ↗</span>
+              </span>
+            </a>
             <span className="block text-muted-warm">{PROFILE.phone}</span>
           </div>
         </div>
 
         <div className="reveal">
-          {status === 'ready' ? (
+          {status === 'sent' ? (
             <div className="hairline flex h-full min-h-[320px] flex-col items-start justify-center bg-[rgb(var(--bg2))] p-10">
-              <span className="accent font-monoed text-[14px] uppercase tracking-[0.16em]">mailto · not sent</span>
-              <h3 className="mt-3 font-display text-4xl font-semibold uppercase">Your message is ready</h3>
+              <span className="accent font-monoed text-[14px] uppercase tracking-[0.16em]">200 OK · delivered</span>
+              <h3 className="mt-3 font-display text-4xl font-semibold uppercase">Message sent</h3>
               <p className="mt-4 max-w-sm font-serifed text-lg leading-relaxed">
-                This page cannot send mail. The button opens the message in your mail app — press
-                send there. If nothing opens, write to{' '}
-                <a
-                  href={`mailto:${PROFILE.email}`}
-                  className="accent underline decoration-dotted underline-offset-4"
-                >
-                  {PROFILE.email}
-                </a>
-                .
+                Thanks, {name}. Your message has been sent directly to{' '}
+                <span className="accent">{PROFILE.email}</span>.
               </p>
-              <a
-                href={mailto}
-                className="accent-bg mt-8 px-6 py-3 font-monoed text-[14px] font-medium uppercase tracking-[0.14em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85"
-              >
-                open mail app →
-              </a>
               <button
                 type="button"
                 onClick={() => {
@@ -119,19 +144,29 @@ export function Contact() {
                   setName('');
                   setEmail('');
                   setMessage('');
+                  setFieldErr('');
                 }}
-                className="mt-4 font-monoed text-[14px] uppercase tracking-[0.14em] text-muted-warm underline decoration-dotted underline-offset-4 hover:text-[rgb(var(--ink))]"
+                className="accent-bg mt-8 px-6 py-3 font-monoed text-[14px] font-medium uppercase tracking-[0.14em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85"
               >
                 write another
               </button>
             </div>
           ) : (
             <form onSubmit={submit} className="hairline bg-[rgb(var(--bg2))] p-6 sm:p-10" noValidate>
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={botcheck}
+                onChange={(e) => setBotcheck(e.target.checked)}
+                className="hidden"
+                tabIndex={-1}
+                aria-hidden="true"
+              />
               <div className="mb-6 flex items-center justify-between font-monoed text-[14px] uppercase tracking-[0.14em] text-muted-warm">
                 <span>
                   <span className="accent">TO</span> / {PROFILE.email}
                 </span>
-                <span>opens your mail app</span>
+                <span>direct to inbox</span>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
@@ -172,14 +207,20 @@ export function Contact() {
 
               {fieldErr && (
                 <p className="mt-4 font-monoed text-[14px] uppercase tracking-[0.1em] text-[rgb(var(--accent-rgb))]" role="alert">
-                  400 — {fieldErr}
+                  {fieldErr}{' '}
+                  {status === 'error' && (
+                    <a href={mailto} className="underline decoration-dotted underline-offset-4">
+                      open mail app instead →
+                    </a>
+                  )}
                 </p>
               )}
               <button
                 type="submit"
-                className="accent-bg mt-6 w-full px-6 py-4 font-monoed text-[14px] font-medium uppercase tracking-[0.16em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85 sm:w-auto"
+                disabled={status === 'sending'}
+                className="accent-bg mt-6 w-full px-6 py-4 font-monoed text-[14px] font-medium uppercase tracking-[0.16em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85 disabled:opacity-60 sm:w-auto"
               >
-                compose message →
+                {status === 'sending' ? 'sending…' : 'send message →'}
               </button>
             </form>
           )}

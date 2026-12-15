@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 
 /* One place to find the CV: any .pdf in src/assets becomes the résumé link.
+   The expected name is andliv-shukla-resume.pdf. Keep one PDF only: the first
+   file wins and the order is the build's.
    Doing it at build time means a missing file renders no button at all —
    the SPA fallback can never answer the link with the homepage. */
 const PDFS = import.meta.glob('../assets/*.pdf', {
