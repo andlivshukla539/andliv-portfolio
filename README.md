@@ -1,84 +1,72 @@
-# andliv.shukla/GENOME — a portfolio with a genome
+# Andliv Shukla, portfolio
 
-A personal portfolio that behaves like a living organism. Every visit is a
-**configuration** that has never existed before (seeded mutation: accent theme,
-hero layout, project order, greeting, particle formation). Every visitor is a
-**mutagen**: their cursor, scrolls and keystrokes feed a live FNV-1a hash — the
-*visitor genome*, shown on screen in real time — while slowly eroding the
-configuration's **integrity**. Words rot, particles tear out of formation,
-scanline corruption rises. When the configuration has had its life, you can
-**burn it**: the genome explodes, the configuration is archived to a fossil
-record, and rebirth loads the next one.
+A personal portfolio for a B.Tech IT student, built as a daylight proof sheet
+with a living dot-wave hero. The page stays light by default, and a header
+button swaps to a dark theme.
 
-## Goal
+## What is real on the page
 
-Demonstrate full-stack and systems-engineering skills *through the site itself*:
-the mutation engine (seeded PRNG + localStorage), the genome entropy stream,
-the integrity decay model, and the burn ritual and fossil record are all working
-code, not decoration. The contact form
-sends nothing itself: it builds the message and hands over a `mailto:` link.
+- **Seeded visit configuration**: mulberry32 PRNG over the visit number. The
+  accent theme rotates per visit (signal, aqua, amber, volt, cobalt, mapped to
+  Ultramarine, Pine, Ochre, Moss, Plum) and is applied before first paint so
+  there is no flash of the old theme.
+- **White or dark theme**: the header button swaps the paper ground for the
+  near-black night ground with lighter accents. `?night=1` and `?night=0` pick
+  a theme from the URL.
+- **Visitor genome**: pointer moves, scrolls, clicks and keys feed an
+  incremental FNV-1a hash and erode integrity. The live readout sits in a slim
+  strip fixed to the bottom edge.
+- **Integrity decay**: interactions chip at integrity; time erodes it over about
+  seven minutes. Decay makes the wave dots jitter.
+- **Burn ritual and fossil record**: burn scatters the wave, archives the visit
+  (number, genome, integrity, mutation count, theme, date) to localStorage and
+  offers rebirth as the next configuration.
+- **Dot wave hero**: Three.js scene with 64 by 36 accent dots on a tilted plane
+  at the right of the hero. Layered swells roll through the dots, the pointer
+  tilts the field and makes a ripple, scroll lifts it into one peak and fades
+  it, and burn blows the dots apart. On phones it sits above the hero copy.
+  Reduced motion draws one still frame, and a WebGL failure hides the canvas.
+- **Contact form**: sends through Web3Forms when `VITE_WEB3FORMS_KEY` is set.
+  Without the key it shows an honest error and a mailto fallback.
+- **Résumé**: any PDF in `src/assets` becomes the download link, so a missing
+  file hides the button instead of leading to a 404.
+- **Sound**: short Web Audio stings for actions, unlocked on the first pointer
+  press.
 
-## Signature mechanics
+## Sections
 
-- **Seeded mutation** — mulberry32 PRNG over the visit number: theme (signal /
-  aqua / amber / volt / cobalt), hero layout (left / center / split), project order,
-  greeting, chaos factor, particle formation (helix / knot / lattice). Applied
-  pre-paint so there is no flash of the previous configuration.
-- **Visitor genome** — every pointer move, scroll, click and keystroke mutates
-  an incremental FNV-1a hash, displayed live in the hero, the organism section
-  and the corner HUD, next to an integrity meter.
-- **Integrity decay** — interactions chip at integrity; time erodes it fully in
-  ~7 minutes of presence. Decay drives word erosion (seeded shuffle), particle
-  scatter, and a scanline corruption veil.
-- **Burn ritual & fossil record** — burn explodes the particle genome, archives
-  the configuration (visit #, genome, integrity, mutation count, theme, date)
-  and offers rebirth into the next configuration. Fossils persist across visits.
-- **Generations** — every 6 visits the organism evolves to a new generation.
-- **Night corrupt** — 23:00–06:00 local: decorative ticker words slip into
-  leetspeak, a denser scanline veil drifts over the page, and the header shows
-  a flickering `night` label. Clear-zone text (name, role, contact) never
-  glitches. Add `?night=1` or `?night=0` to the URL to force it on or off.
-- **Three.js genome canvas** — 2,400-point particle organism (double helix with
-  rungs, torus knot, or lattice per configuration) that morphs toward a
-  scattered cloud with scroll, tears apart as integrity falls, and explodes on
-  burn. Portrait-aware camera, reduced-motion still frame, WebGL-failure safe.
+Hero, About and technical skills, Selected work (expandable rows plus a case
+study dialog), Experience and education, Contact, Footer with the burn ritual.
+The genome readout is a slim strip fixed to the bottom edge; the page keeps
+bottom padding so it never covers content.
 
 ## Structure
 
-- `index.html` — pre-paint inline script applies the visit's theme + formation
-- `src/lib/mutation.ts` — mulberry32 PRNG, visit counting, configuration, `forceMutation()`
-- `src/lib/genome.ts` — entropy stream, FNV-1a genome, integrity decay, fossils, night window
-- `src/lib/audio.ts` — the sonic genome: ritual stings for mutate / burn / rebirth;
-  hover/confirm/error ticks; an integrity warning; sound is on by default and
-  the switch lives in the header
-- `src/lib/content.ts` — all portfolio content (projects, experience, skills)
-- `src/components/` — Header, Hero (3 layout variants), About (word erosion),
-  Projects (typographic stream + cursor-follow preview + case-study modal),
-  Experience, Contact, Footer (burn ritual entry), GenomeCanvas (lazy chunk),
-  GenomeHUD, Collapse, ResumeLink
-- `src/hooks/useReveal.ts` — IntersectionObserver scroll reveals
-- `src/hooks/useGlitch.ts` — night-corrupt leetspeak flicker
+- `index.html`: metadata and a pre-paint script that sets the visit theme
+- `src/lib/mutation.ts`: PRNG, visit counting, configuration, `forceMutation()`
+- `src/lib/genome.ts`: entropy stream, FNV-1a genome, integrity decay, fossils
+- `src/lib/genomeDrive.ts`: live values the canvas reads each frame
+- `src/lib/audio.ts`: Web Audio stings
+- `src/lib/content.ts`: all portfolio content and the accent themes
+- `src/components/`: Header, Hero, About, Projects, Experience, Contact, Footer,
+  GenomeCanvas (lazy chunk), GenomeHUD, Collapse, ResumeLink, Resume
+- `src/hooks/useReveal.ts`, `src/hooks/useGlitch.ts`: scroll reveals and the
+  dark-theme ticker glitch
+- `DESIGN.md`: design system and 3D layer notes
 
 ## Run
 
 ```bash
 npm install
 npm run dev      # dev server
-npm run build    # production build -> dist/
+npm run build    # production build to dist/
 ```
 
-Click **burn configuration** (footer) to archive this configuration and rebirth
-into the next. Click **mutate** (header/footer) to skip straight to the next
-configuration.
+Open the footer and press **Burn configuration** to archive this visit and
+rebirth into the next one. **Theme** in the header or **Change theme** in the
+footer moves to the next accent.
 
-## Techniques
+## Stack
 
-Seeded deterministic mutation · incremental FNV-1a entropy hashing ·
-integrity-driven content erosion · Three.js particle formation with
-scroll-morph, decay scatter and explosion · pre-paint theme application ·
-`mailto:` handoff for the contact form · cursor-follow
-floating preview (lerped rAF loop) · text-slide hover links · scroll reveals
-gated behind a JS flag (content never hidden without JS) · leetspeak glitch
-words and a drifting scanline veil between 23:00 and 06:00 ·
-full `prefers-reduced-motion` support ·
-375/768/1024/1440 responsive.
+Vite, React 19, Tailwind 3.4, Three.js. No backend, no database, no analytics.
+State is per-browser in localStorage.

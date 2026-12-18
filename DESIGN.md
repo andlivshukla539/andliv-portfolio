@@ -13,7 +13,7 @@ Three.js). No new dependencies.
 - Ink: `#101210`; muted text: `#666a61`.
 - Accent: `#1f33ff` ultramarine, rotates per visit with four AA-safe
   alternatives (Pine `#0b6e58`, Ochre `#a34a00`, Moss `#4d6b00`, Plum
-  `#6f2da8`). White is the default theme. The header button swaps to the black
+  `#6f2da8`). White is the default theme. The header button swaps to the dark
   theme (`?night=1` also opens it, `?night=0` forces white).
 - Highlight: `#ffe94a` with dark ink text, used on the case-study metric badge.
 - Type: Archivo (display and UI) with IBM Plex Mono for numbers and metadata.
@@ -38,7 +38,10 @@ Three.js). No new dependencies.
 
 - Seeded visit configuration: accent theme and formation rotate per visit.
 - Visitor genome: pointer, scroll, click and key events feed the hash and erode
-  integrity, shown in the lower-left chip once the hero scrolls away.
+  integrity, shown in a slim strip fixed to the bottom edge. The page keeps
+  bottom padding, so the strip never covers content.
+- Dark theme: the wave dots read the live CSS accent, so they use the lighter
+  dark-theme accent.
 - Burn ritual: archives the visit to the fossil record and loads the next
   configuration.
 - Contact form: Web3Forms when `VITE_WEB3FORMS_KEY` is set, honest error with

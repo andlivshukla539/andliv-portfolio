@@ -149,14 +149,16 @@ export function GenomeCanvas() {
     });
 
     const dummy = new THREE.Object3D();
+    let accentKey = '';
+    const accentColor = new THREE.Color();
     const renderScene = (t: number, explode: number, dt: number) => {
       const decay = 1 - drive.integrity;
       const amp = decay * decay * 0.55;
       const fade = Math.max(0, 1 - explode * 0.95);
 
       /* the wave sits in the right half on wide screens, above the hero on phones */
-      wave.position.set(wide ? 4.0 : 0.05, wide ? 0.05 : 2.3, 0);
-      wave.scale.setScalar(wide ? 0.96 : 0.6);
+      wave.position.set(wide ? 4.0 : 0.05, wide ? 0.05 : 2.95, 0);
+      wave.scale.setScalar(wide ? 0.96 : 0.48);
       wave.rotation.x = (wide ? 0.72 : 1.05) + my * 0.18;
       wave.rotation.y = -0.12 + mx * 0.35 + Math.sin(t * 0.25) * 0.08;
       wave.rotation.z = mx * 0.06 + Math.sin(t * 0.55) * 0.035;
@@ -166,7 +168,19 @@ export function GenomeCanvas() {
       const peak = 0.18 + Math.sin(heroP * Math.PI) * 1.25;
 
       ripple.amp = Math.max(0, ripple.amp - dt * 0.9);
-      mat.color.set(drive.accent);
+      /* follow the live CSS accent, so the dots brighten in the dark theme */
+      const night = document.documentElement.dataset.corrupt === 'night';
+      const key = `${drive.accent}|${night}`;
+      if (key !== accentKey) {
+        accentKey = key;
+        accentColor.set(
+          getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || drive.accent,
+        );
+      }
+      mat.color.copy(accentColor);
+      /* self-light on the dark ground so every accent stays bright */
+      mat.emissive.copy(accentColor);
+      mat.emissiveIntensity = night ? 0.35 : 0;
       mat.opacity = fade;
       dots.visible = fade > 0.01;
 

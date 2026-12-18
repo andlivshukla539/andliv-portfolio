@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -42,6 +42,7 @@ export default function App() {
   const [night, setNight] = useState(() => isNightCorrupt());
   /* the burn ritual overlay: opened from the footer */
   const [burnOpen, setBurnOpen] = useState(false);
+  const closeBurn = useCallback(() => setBurnOpen(false), []);
 
   useEffect(() => {
     applyTheme(state.theme);
@@ -160,7 +161,7 @@ export default function App() {
         genome={genome}
         state={state}
         open={burnOpen}
-        onClose={() => setBurnOpen(false)}
+        onClose={closeBurn}
       />
 
       {/* right-edge scroll rail */}

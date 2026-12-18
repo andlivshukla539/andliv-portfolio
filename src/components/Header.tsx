@@ -42,9 +42,9 @@ export function Header({
             type="button"
             onClick={onToggleNight}
             className="btn btn-secondary h-9 px-3 text-[13px]"
-            title={night ? 'Switch to the white theme' : 'Switch to the black theme'}
+            title={night ? 'Switch to the white theme' : 'Switch to the dark theme'}
           >
-            {night ? 'White' : 'Black'}
+            {night ? 'White' : 'Dark'}
           </button>
           <span className="hidden items-center gap-2 text-[13px] text-[rgb(var(--muted))] lg:flex">
             <span className="inline-block h-[7px] w-[7px] rounded-full accent-bg" aria-hidden="true" />
@@ -88,12 +88,12 @@ export function Header({
           <a
             key={n.href}
             href={n.href}
-            className="whitespace-nowrap text-[13px] font-medium text-[rgb(var(--muted))]"
+            className="inline-flex min-h-[24px] items-center whitespace-nowrap text-[13px] font-medium text-[rgb(var(--muted))]"
           >
             {n.label}
           </a>
         ))}
-        <ResumeLink className="whitespace-nowrap text-[13px] font-semibold text-[rgb(var(--accent-rgb))]">
+        <ResumeLink className="inline-flex min-h-[24px] items-center whitespace-nowrap text-[13px] font-semibold text-[rgb(var(--accent-rgb))]">
           Resume
         </ResumeLink>
       </nav>

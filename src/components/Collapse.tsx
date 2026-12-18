@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { beginBurn, finishBurn, readFossils, type GenomeState } from '../lib/genome';
 import { forceMutation } from '../lib/mutation';
 import { errorBuzz, burnRumble, rebirthChime } from '../lib/audio';
@@ -35,18 +35,44 @@ export function Collapse({ genome, state, open, onClose }: Props) {
     genome.burned ? 'ashes' : 'idle',
   );
 
-  /* the page keeps scrolling behind the overlay otherwise */
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  /* the page keeps scrolling behind the overlay otherwise; focus stays inside */
   useEffect(() => {
     if (!open) return;
-    const prev = document.body.style.overflow;
+    const prevOverflow = document.body.style.overflow;
+    const prevFocus = document.activeElement as HTMLElement | null;
     document.body.style.overflow = 'hidden';
+    panelRef.current?.focus();
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !panelRef.current) return;
+      const items = [...panelRef.current.querySelectorAll<HTMLElement>('button, a[href]')];
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (
+        e.shiftKey &&
+        (document.activeElement === first || document.activeElement === panelRef.current)
+      ) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener('keydown', onTab);
     return () => {
-      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onTab);
+      document.body.style.overflow = prevOverflow;
+      prevFocus?.focus();
     };
   }, [open]);
 
   useEffect(() => {
     if (!open) return;
+    /* onClose must be stable (useCallback in App): a new onClose on each render
+       removed this listener mid-keypress, because keys re-render the page */
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && stage !== 'collapsing') onClose();
     };
@@ -87,7 +113,9 @@ export function Collapse({ genome, state, open, onClose }: Props) {
       onClick={() => stage !== 'collapsing' && onClose()}
     >
       <div
-        className="panel relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto p-7 sm:p-10"
+        ref={panelRef}
+        tabIndex={-1}
+        className="panel relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto p-7 outline-none sm:p-10"
         onClick={(e) => e.stopPropagation()}
       >
         {stage === 'collapsing' ? (

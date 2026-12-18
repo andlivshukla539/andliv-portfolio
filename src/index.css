@@ -54,6 +54,9 @@
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
   }
+  @media (max-width: 767px) {
+    html { scroll-padding-top: 116px; }
+  }
 
   body {
     background-color: rgb(var(--bg));
@@ -64,6 +67,8 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
+    /* room for the fixed genome strip at the bottom edge */
+    padding-bottom: 32px;
     transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
   }
 
@@ -149,6 +154,9 @@
   /* ---- navigation link: underline slides in ---- */
   .nav-link {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     font-size: 14px;
     font-weight: 500;
     color: rgb(var(--muted));
@@ -175,6 +183,7 @@
   .link-row {
     display: inline-flex;
     width: fit-content;
+    min-height: 24px;
     align-items: center;
     font-size: 15px;
     font-weight: 500;

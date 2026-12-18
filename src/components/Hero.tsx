@@ -12,7 +12,7 @@ function TickerWord({ text, active }: { text: string; active: boolean }) {
 
 export function Hero({ night = false }: { night?: boolean }) {
   return (
-    <section id="top" className="flex min-h-[100dvh] flex-col justify-between pt-[108px] md:pt-16">
+    <section id="top" className="flex min-h-[100dvh] flex-col justify-between pt-[120px] md:pt-16">
       <div className="mx-auto flex w-full max-w-[1320px] flex-1 items-center px-5 py-10 sm:px-10 lg:py-14">
         <div className="max-w-[820px]" data-clearzone>
           <p className="flex items-center gap-2 text-[13px] text-[rgb(var(--muted))]">
@@ -40,7 +40,7 @@ export function Hero({ night = false }: { night?: boolean }) {
               href={PROFILE.github}
               target="_blank"
               rel="noreferrer"
-              className="ml-1 text-[14px] font-medium text-[rgb(var(--muted))] underline-offset-4 transition-colors duration-200 hover:text-[rgb(var(--ink))] hover:underline"
+              className="ml-1 inline-flex min-h-[24px] items-center text-[14px] font-medium text-[rgb(var(--muted))] underline-offset-4 transition-colors duration-200 hover:text-[rgb(var(--ink))] hover:underline"
             >
               GitHub
             </a>
@@ -48,7 +48,7 @@ export function Hero({ night = false }: { night?: boolean }) {
               href={PROFILE.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="text-[14px] font-medium text-[rgb(var(--muted))] underline-offset-4 transition-colors duration-200 hover:text-[rgb(var(--ink))] hover:underline"
+              className="inline-flex min-h-[24px] items-center text-[14px] font-medium text-[rgb(var(--muted))] underline-offset-4 transition-colors duration-200 hover:text-[rgb(var(--ink))] hover:underline"
             >
               LinkedIn
             </a>
