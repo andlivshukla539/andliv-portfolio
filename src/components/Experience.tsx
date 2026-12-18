@@ -2,32 +2,37 @@ import { EXPERIENCE } from '../lib/content';
 
 export function Experience() {
   return (
-    <section id="experience" className="hairline-t">
-      <div className="mx-auto grid max-w-[1500px] gap-12 px-4 py-20 sm:px-8 md:py-28 lg:grid-cols-[220px_1fr]">
-        <div className="reveal">
-          <span className="label-mono">03 / Experience</span>
-          <p className="mt-4 font-monoed text-[14px] leading-relaxed text-muted-warm">
-            simulations, cohorts
-            <br />& leadership
+    <section id="experience" className="border-t border-[rgb(var(--ink)/0.1)]">
+      <div className="mx-auto grid max-w-[1320px] gap-10 px-5 py-20 sm:px-10 md:py-28 lg:grid-cols-12 lg:gap-12">
+        <div className="reveal lg:col-span-4">
+          <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1] tracking-[-0.03em]">
+            Experience
+          </h2>
+          <p className="mt-4 max-w-[34ch] text-[15px] leading-[1.55] text-[rgb(var(--muted))]">
+            Education, plus three software and data virtual experience programs. No internships yet.
           </p>
         </div>
 
-        <ol data-clearzone className="hairline-t">
-          {EXPERIENCE.map((e, i) => (
-            <li key={e.org} className="reveal hairline-b grid gap-3 py-7 md:grid-cols-[150px_1fr] md:gap-8 md:py-9">
-              <span className="font-monoed text-[14px] uppercase tracking-[0.12em] text-muted-warm">
-                {String(i + 1).padStart(2, '0')} · {e.period}
+        <ol className="reveal border-t border-[rgb(var(--ink)/0.12)] lg:col-span-8" data-clearzone>
+          {EXPERIENCE.map((e) => (
+            <li
+              key={e.org}
+              className="grid gap-2 border-b border-[rgb(var(--ink)/0.12)] py-6 md:grid-cols-[150px_1fr] md:gap-8"
+            >
+              <span className="font-mono text-[12px] leading-[1.6] text-[rgb(var(--muted))]">
+                {e.period}
               </span>
               <div>
-                <h3 className="font-serifed text-2xl italic leading-tight md:text-3xl">{e.org}</h3>
-                <p className="mt-1 font-monoed text-[14px] uppercase tracking-[0.12em]">
-                  <span className="accent">{e.role}</span>
-                  <span className="text-muted-warm"> — {e.kind}</span>
+                <h3 className="font-display text-[20px] font-semibold leading-tight tracking-[-0.01em]">
+                  {e.org}
+                </h3>
+                <p className="mt-1 text-[14px] text-[rgb(var(--muted))]">
+                  <span className="font-medium text-[rgb(var(--accent-rgb))]">{e.role}</span>,{' '}
+                  {e.kind}
                 </p>
-                <ul className="mt-4 max-w-2xl space-y-1.5">
+                <ul className="mt-3 space-y-1.5">
                   {e.lines.map((l, j) => (
-                    <li key={j} className="flex gap-3 font-serifed text-[16px] leading-relaxed text-[rgb(var(--ink)/0.85)]">
-                      <span className="accent mt-[3px] font-monoed text-[14px]">→</span>
+                    <li key={j} className="max-w-[62ch] text-[15px] leading-[1.55] text-[rgb(var(--ink)/0.85)]">
                       {l}
                     </li>
                   ))}

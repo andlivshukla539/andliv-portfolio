@@ -1,4 +1,3 @@
-import { PROFILE } from '../lib/content';
 import { forceMutation } from '../lib/mutation';
 import { tick, mutateSting } from '../lib/audio';
 import { ResumeLink } from './ResumeLink';
@@ -10,54 +9,49 @@ const NAV = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export function Header({ configLabel, night = false }: { configLabel: string; night?: boolean }) {
+export function Header({
+  configLabel,
+  night = false,
+  onToggleNight,
+}: {
+  configLabel: string;
+  night?: boolean;
+  onToggleNight: () => void;
+}) {
   return (
-    <header className="fixed inset-x-0 top-0 z-40 hairline-b bg-[rgb(var(--bg))]/90 backdrop-blur-sm">
-      <div className="mx-auto flex h-14 max-w-[1500px] items-center justify-between gap-4 px-4 sm:px-8">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-[rgb(var(--ink)/0.1)] bg-[rgb(var(--bg)/0.92)] backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-6 px-5 sm:px-10">
         <a
           href="#top"
-          className="font-monoed text-[14px] font-medium tracking-[0.12em] uppercase"
+          className="font-display text-[16px] font-semibold tracking-[-0.01em]"
           onClick={() => tick(1400)}
         >
-          {PROFILE.short}
+          Andliv Shukla
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
           {NAV.map((n) => (
-            <a
-              key={n.href}
-              href={n.href}
-              className="slide-link font-monoed text-[14px] uppercase tracking-[0.16em] text-muted-warm hover:text-[rgb(var(--ink))]"
-              onClick={() => tick(1600)}
-            >
-              <span className="slide-inner">
-                <span>{n.label}</span>
-                <span aria-hidden="true">{n.label}</span>
-              </span>
+            <a key={n.href} href={n.href} className="nav-link" onClick={() => tick(1600)}>
+              {n.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
-          {night && (
-            <span
-              className="night-flicker hidden font-monoed text-[14px] uppercase tracking-[0.14em] sm:flex"
-              title="Night corrupt: the page misbehaves between 23:00 and 06:00"
-            >
-              night
-            </span>
-          )}
-          <span className="hidden items-center gap-2 font-monoed text-[14px] uppercase tracking-[0.14em] text-muted-warm sm:flex">
-            <span className="pulse-dot" aria-hidden="true" />
-            open to work
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={onToggleNight}
+            className="btn btn-secondary h-9 px-3 text-[13px]"
+            title={night ? 'Switch to the white theme' : 'Switch to the black theme'}
+          >
+            {night ? 'White' : 'Black'}
+          </button>
+          <span className="hidden items-center gap-2 text-[13px] text-[rgb(var(--muted))] lg:flex">
+            <span className="inline-block h-[7px] w-[7px] rounded-full accent-bg" aria-hidden="true" />
+            Open to work
           </span>
-          <ResumeLink className="hairline hidden h-9 items-center gap-2 px-3 font-monoed text-[14px] uppercase tracking-[0.14em] transition-colors duration-200 hover:border-[rgb(var(--accent-rgb))] hover:text-[rgb(var(--accent-rgb))] sm:flex">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
-              <path d="M12 3v12" />
-              <path d="M7 11l5 5 5-5" />
-              <path d="M4 20h16" />
-            </svg>
-            résumé
+          <ResumeLink className="btn btn-secondary hidden h-9 px-3.5 text-[13px] sm:inline-flex">
+            Resume
           </ResumeLink>
           <button
             type="button"
@@ -65,35 +59,42 @@ export function Header({ configLabel, night = false }: { configLabel: string; ni
               mutateSting();
               forceMutation();
             }}
-            className="hairline group flex h-9 items-center gap-2 px-3 font-monoed text-[14px] uppercase tracking-[0.14em] transition-colors duration-200 hover:border-[rgb(var(--accent-rgb))] hover:text-[rgb(var(--accent-rgb))]"
-            title={`Current theme: ${configLabel}. Click to switch accent theme.`}
+            className="btn btn-secondary h-9 px-3 text-[13px]"
+            title={`Change accent. Current theme: ${configLabel}`}
           >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className="transition-transform duration-500 group-hover:rotate-180" aria-hidden="true">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              aria-hidden="true"
+            >
               <path d="M21 12a9 9 0 1 1-2.64-6.36" />
               <path d="M21 3v6h-6" />
             </svg>
-            theme
+            Theme
           </button>
         </div>
       </div>
+
       {/* mobile nav row */}
       <nav
-        className="flex items-center gap-6 overflow-x-auto px-4 pb-2 pt-1 md:hidden"
+        className="flex items-center gap-6 overflow-x-auto border-t border-[rgb(var(--ink)/0.08)] px-5 py-2.5 md:hidden"
         aria-label="Primary mobile"
       >
         {NAV.map((n) => (
           <a
             key={n.href}
             href={n.href}
-            className="whitespace-nowrap font-monoed text-[14px] uppercase tracking-[0.16em] text-muted-warm"
+            className="whitespace-nowrap text-[13px] font-medium text-[rgb(var(--muted))]"
           >
-            <span className="accent mr-1">/</span>
             {n.label}
           </a>
         ))}
-        <ResumeLink className="whitespace-nowrap font-monoed text-[14px] uppercase tracking-[0.16em] text-[rgb(var(--accent-rgb))]">
-          <span className="mr-1">/</span>
-          résumé ↓
+        <ResumeLink className="whitespace-nowrap text-[13px] font-semibold text-[rgb(var(--accent-rgb))]">
+          Resume
         </ResumeLink>
       </nav>
     </header>

@@ -183,20 +183,13 @@ export function readFossils(): Fossil[] {
   return [];
 }
 
-/* Between 23:00 and 06:00 the page misbehaves: leetspeak glitch words, a
-   denser scanline veil and flickering labels. A reference to sites that only
-   break at night. `?night=1` and `?night=0` force it on or off, so the mode
-   can be seen (and checked) at any hour. */
-export function isNightCorrupt(now = new Date()): boolean {
+/* White is the default theme. `?night=1` opens the black theme. */
+export function isNightCorrupt(): boolean {
   try {
-    const forced = new URLSearchParams(window.location.search).get('night');
-    if (forced === '1') return true;
-    if (forced === '0') return false;
+    return new URLSearchParams(window.location.search).get('night') === '1';
   } catch {
-    /* no window — fall through to the clock */
+    return false;
   }
-  const h = now.getHours();
-  return h >= 23 || h < 6;
 }
 
 

@@ -15,7 +15,7 @@ export const drive: Drive = {
   integrity: 1,
   burning: false,
   burned: false,
-  accent: '#f40c3f',
+  accent: '#1f33ff',
   chaos: 0.5,
 };
 

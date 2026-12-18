@@ -38,9 +38,9 @@ export default function App() {
   const [state] = useState(() => initMutation());
   const genome = useSyncExternalStore(subscribeGenome, getGenome);
   const [progress, setProgress] = useState(0);
-  /* night corruption — the page misbehaves between 23:00 and 06:00 */
+  /* night corruption: the page misbehaves between 23:00 and 06:00 */
   const [night, setNight] = useState(() => isNightCorrupt());
-  /* the burn ritual overlay — opened from the footer */
+  /* the burn ritual overlay: opened from the footer */
   const [burnOpen, setBurnOpen] = useState(false);
 
   useEffect(() => {
@@ -104,18 +104,19 @@ export default function App() {
     };
   }, []);
 
-  /* night corruption: a live clock check, plus the root flag the CSS hangs on */
+  /* night corruption: a root flag the CSS hangs on, plus a white/black toggle */
   useEffect(() => {
-    const apply = () => {
-      const on = isNightCorrupt();
-      setNight(on);
-      if (on) document.documentElement.dataset.corrupt = 'night';
-      else delete document.documentElement.dataset.corrupt;
-    };
-    apply();
-    const iv = window.setInterval(apply, 30_000);
-    return () => window.clearInterval(iv);
-  }, []);
+    if (night) document.documentElement.dataset.corrupt = 'night';
+    else delete document.documentElement.dataset.corrupt;
+  }, [night]);
+
+  const toggleNight = () => {
+    const next = !night;
+    const url = new URL(window.location.href);
+    url.searchParams.set('night', next ? '1' : '0');
+    window.history.replaceState(null, '', url);
+    setNight(next);
+  };
 
   useEffect(() => {
     let raf = 0;
@@ -138,12 +139,19 @@ export default function App() {
 
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[6px] focus:bg-[rgb(var(--ink))] focus:px-4 focus:py-2 focus:text-[14px] focus:font-medium focus:text-[rgb(var(--bg))]"
+      >
+        Skip to content
+      </a>
+
       <Suspense fallback={null}>
         <GenomeCanvas />
       </Suspense>
       <GenomeHUD />
 
-      {/* denser scanline veil during the night window */}
+      {/* dense scanline veil in the black theme */}
       {night && (
         <div className="night-veil pointer-events-none fixed inset-0 z-30" aria-hidden="true" />
       )}
@@ -156,7 +164,10 @@ export default function App() {
       />
 
       {/* right-edge scroll rail */}
-      <div className="fixed inset-y-0 right-0 z-40 hidden w-[3px] bg-[rgb(var(--ink)/0.08)] sm:block" aria-hidden="true">
+      <div
+        className="fixed inset-y-0 right-0 z-40 hidden w-[3px] bg-[rgb(var(--ink)/0.08)] sm:block"
+        aria-hidden="true"
+      >
         <div
           className="accent-bg w-full"
           style={{ height: `${progress * 100}%`, transition: 'height 80ms linear' }}
@@ -164,9 +175,9 @@ export default function App() {
       </div>
 
       <div className="relative min-h-[100dvh]">
-        <Header configLabel={state.theme.label} night={night} />
-        <main className="relative z-10">
-          <Hero state={state} projects={PROJECTS} night={night} />
+        <Header configLabel={state.theme.label} night={night} onToggleNight={toggleNight} />
+        <main id="main" className="relative z-10">
+          <Hero night={night} />
           <About />
           <Projects projects={PROJECTS} />
           <Experience />

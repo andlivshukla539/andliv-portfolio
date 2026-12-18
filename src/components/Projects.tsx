@@ -1,209 +1,184 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Project } from '../lib/content';
 import { tick } from '../lib/audio';
 
 export function Projects({ projects }: { projects: Project[] }) {
-  const [active, setActive] = useState<number | null>(null);
   const [selected, setSelected] = useState<Project | null>(null);
-  const [openId, setOpenId] = useState<string | null>(null); // mobile tap accordion
-  const cardRef = useRef<HTMLDivElement>(null);
-  const pos = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
-  const raf = useRef<number>(0);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
-  const onMove = useCallback((e: React.MouseEvent) => {
-    pos.current.tx = e.clientX;
-    pos.current.ty = e.clientY;
-  }, []);
-
-  useEffect(() => {
-    const loop = () => {
-      pos.current.x += (pos.current.tx - pos.current.x) * 0.16;
-      pos.current.y += (pos.current.ty - pos.current.y) * 0.16;
-      if (cardRef.current) {
-        cardRef.current.style.transform = `translate(${pos.current.x + 24}px, ${pos.current.y - 90}px)`;
-      }
-      raf.current = requestAnimationFrame(loop);
-    };
-    raf.current = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf.current);
-  }, []);
-
-  /* Esc closes the case-study modal */
+  /* Esc closes the case-study dialog, and focus moves into it */
   useEffect(() => {
     if (!selected) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setSelected(null);
     window.addEventListener('keydown', onKey);
+    dialogRef.current?.focus();
     return () => window.removeEventListener('keydown', onKey);
   }, [selected]);
 
-  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   return (
-    <section id="work" className="hairline-t">
-      <div className="mx-auto max-w-[1500px] px-4 py-20 sm:px-8 md:py-28">
-        <div className="reveal mb-14 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="label-mono">02 / Selected work</span>
-            <h2 data-clearzone className="mt-3 font-display text-[clamp(2.4rem,6vw,5rem)] font-semibold uppercase leading-[0.9]">
-              Things I&apos;ve <span className="accent">shipped</span>
-            </h2>
-          </div>
-          <p className="max-w-xs font-monoed text-[14px] uppercase leading-relaxed tracking-[0.12em] text-muted-warm">
-            hover a project to preview — click to expand
+    <section id="work" className="border-t border-[rgb(var(--ink)/0.1)]">
+      <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-10 md:py-28">
+        <div className="reveal">
+          <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1] tracking-[-0.03em]">
+            Selected work
+          </h2>
+          <p className="mt-3 max-w-[54ch] text-[15px] leading-[1.55] text-[rgb(var(--muted))]">
+            Four shipped projects with public source. Open a row for the summary, or open the full
+            case study.
           </p>
         </div>
 
-        <ol className="hairline-t" onMouseMove={onMove}>
-          {projects.map((p, i) => (
-            <li key={p.id} className="hairline-b">
-              <button
-                type="button"
-                className="reveal group flex w-full flex-col gap-2 py-7 text-left transition-colors duration-200 hover:bg-[rgb(var(--ink)/0.03)] sm:py-9 md:grid md:grid-cols-[70px_130px_1fr_auto] md:items-baseline md:gap-6"
-                onMouseEnter={() => {
-                  setActive(i);
-                  tick(1800 + i * 120);
-                }}
-                onMouseLeave={() => setActive((a) => (a === i ? null : a))}
-                onClick={() => setOpenId(openId === p.id ? null : p.id)}
-                aria-expanded={openId === p.id}
-              >
-                <span className="font-monoed text-[14px] text-muted-warm">{String(i + 1).padStart(2, '0')}</span>
-                <span className="font-monoed text-[14px] tracking-[0.1em]">
-                  <span className={active === i ? 'accent' : 'text-muted-warm'}>{p.ticker}</span>{' '}
-                  <span className="text-muted-warm">/{p.year}</span>
-                </span>
-                <span className="font-serifed text-[clamp(1.6rem,4vw,3rem)] leading-none">
-                  <span className="italic transition-colors duration-200 group-hover:text-[rgb(var(--accent-rgb))]">
-                    {p.title}
+        <ol className="reveal mt-10 border-t border-[rgb(var(--ink)/0.12)]" data-clearzone>
+          {projects.map((p, i) => {
+            const open = openId === p.id;
+            return (
+              <li key={p.id} className="border-b border-[rgb(var(--ink)/0.12)]">
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={`detail-${p.id}`}
+                  onClick={() => {
+                    setOpenId(open ? null : p.id);
+                    tick(1700 + i * 100);
+                  }}
+                  className="group grid w-full grid-cols-[32px_1fr_auto] items-baseline gap-x-4 gap-y-2 px-1 py-6 text-left transition-colors duration-200 hover:bg-[rgb(var(--ink)/0.03)] sm:grid-cols-[48px_1fr_auto] sm:px-2"
+                >
+                  <span className="font-mono text-[12px] tabular-nums text-[rgb(var(--muted))]">
+                    {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span className="ml-3 hidden align-middle font-monoed text-[14px] not-italic uppercase tracking-[0.12em] text-muted-warm md:inline">
-                    {p.role}
+                  <span>
+                    <span className="block font-display text-[clamp(1.6rem,3.2vw,2.4rem)] font-bold leading-none tracking-[-0.02em] transition-colors duration-200 group-hover:text-[rgb(var(--accent-rgb))]">
+                      {p.title}
+                    </span>
+                    <span className="mt-2 block text-[14px] text-[rgb(var(--muted))]">
+                      {p.role}, {p.year}
+                    </span>
+                    <span className="mt-1 block font-mono text-[12px] text-[rgb(var(--muted))]">
+                      {p.stack.join(', ')}
+                    </span>
                   </span>
-                </span>
-                <span className="font-monoed text-[14px] uppercase tracking-[0.12em] text-muted-warm md:text-right">
-                  {p.stack.slice(0, 3).join(' · ')}
-                </span>
-              </button>
+                  <span
+                    aria-hidden="true"
+                    className="flex h-8 w-8 items-center justify-center rounded-[6px] border border-[rgb(var(--ink)/0.16)] text-[16px] leading-none transition-colors duration-200 group-hover:border-[rgb(var(--accent-rgb))] group-hover:text-[rgb(var(--accent-rgb))]"
+                  >
+                    {open ? '−' : '+'}
+                  </span>
+                </button>
 
-              {/* inline detail (tap / open) */}
-              <div
-                className={`grid transition-[grid-template-rows] duration-300 ${
-                  openId === p.id ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-                }`}
-              >
-                <div className="overflow-hidden">
-                  <div className="grid gap-6 px-1 pb-8 md:grid-cols-[200px_1fr] md:pl-[196px]">
-                    <p className="font-serifed text-lg leading-relaxed text-[rgb(var(--ink)/0.85)]">{p.description}</p>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => setSelected(p)}
-                        className="accent-bg px-5 py-2.5 font-monoed text-[14px] font-medium uppercase tracking-[0.14em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85"
-                      >
-                        Case study →
-                      </button>
-                      <a
-                        href={p.repo}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="hairline px-5 py-2.5 font-monoed text-[14px] uppercase tracking-[0.14em] transition-colors duration-200 hover:border-[rgb(var(--accent-rgb))] hover:text-[rgb(var(--accent-rgb))]"
-                      >
-                        Source ↗
-                      </a>
+                <div
+                  id={`detail-${p.id}`}
+                  inert={!open}
+                  aria-hidden={!open}
+                  className={`grid transition-[grid-template-rows] duration-300 ${
+                    open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="grid gap-5 px-1 pb-7 sm:pl-[68px] sm:pr-2 md:grid-cols-[1fr_auto] md:items-start">
+                      <p className="max-w-[62ch] text-[16px] leading-[1.6] text-[rgb(var(--ink)/0.85)]">
+                        {p.description}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setSelected(p)}
+                          className="btn btn-primary h-10 px-4 text-[13px]"
+                        >
+                          Case study
+                        </button>
+                        <a
+                          href={p.repo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn btn-secondary h-10 px-4 text-[13px]"
+                        >
+                          Source
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ol>
       </div>
 
-      {/* floating hover preview — desktop only, follows cursor */}
-      {!reduced && (
-        <div
-          ref={cardRef}
-          aria-hidden="true"
-          className="pointer-events-none fixed left-0 top-0 z-30 hidden w-[270px] transition-opacity duration-150 lg:block"
-          style={{ opacity: active !== null ? 1 : 0 }}
-        >
-          {active !== null && (
-            <div className="hairline bg-[rgb(var(--bg2))] p-5">
-              <div className="mb-2 flex items-center justify-between font-monoed text-[14px] uppercase tracking-[0.14em]">
-                <span className="accent">{projects[active].ticker}</span>
-                <span className="text-muted-warm">{projects[active].year}</span>
-              </div>
-              <p className="font-serifed text-[15px] leading-snug">{projects[active].description}</p>
-              <div className="accent mt-4 font-monoed text-[14px] uppercase tracking-[0.14em]">
-                {projects[active].metric.value} {projects[active].metric.label}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* case-study modal */}
+      {/* case-study dialog */}
       {selected && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[rgb(var(--bg)/0.82)] p-0 backdrop-blur-sm sm:items-center sm:p-8"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#0b0b0a]/60 backdrop-blur-sm sm:items-center sm:p-8"
           role="dialog"
           aria-modal="true"
-          aria-label={`${selected.title} case study`}
+          aria-labelledby="case-study-title"
           onClick={() => setSelected(null)}
         >
           <div
-            className="hairline max-h-[88dvh] w-full max-w-2xl overflow-y-auto bg-[rgb(var(--bg2))] p-6 sm:p-10"
+            ref={dialogRef}
+            tabIndex={-1}
+            className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-t-[14px] border border-[rgb(var(--ink)/0.12)] bg-[rgb(var(--bg2))] p-6 outline-none sm:rounded-[14px] sm:p-10"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-6 flex items-start justify-between gap-6">
+            <div className="flex items-start justify-between gap-6">
               <div>
-                <span className="font-monoed text-[14px] uppercase tracking-[0.16em] text-muted-warm">
-                  {selected.ticker} · {selected.year} · {selected.role}
-                </span>
-                <h3 className="mt-2 font-display text-4xl font-semibold uppercase leading-none sm:text-5xl">
+                <p className="font-mono text-[12px] text-[rgb(var(--muted))]">
+                  {selected.year}, {selected.role}
+                </p>
+                <h3
+                  id="case-study-title"
+                  className="mt-2 font-display text-[clamp(2rem,4vw,2.75rem)] font-bold leading-none tracking-[-0.02em]"
+                >
                   {selected.title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                aria-label="Close case study"
-                className="hairline flex h-10 w-10 shrink-0 items-center justify-center font-monoed text-sm transition-colors duration-200 hover:border-[rgb(var(--accent-rgb))] hover:text-[rgb(var(--accent-rgb))]"
+                className="btn btn-secondary h-9 shrink-0 px-3 text-[13px]"
               >
-                ✕
+                Close
               </button>
             </div>
 
-            <p className="font-serifed text-lg leading-relaxed">{selected.longDescription}</p>
+            <p className="mt-5 text-[16px] leading-[1.6] text-[rgb(var(--ink)/0.88)]">
+              {selected.longDescription}
+            </p>
 
-            <div className="accent-bg mt-6 inline-block px-4 py-2 font-monoed text-[14px] font-medium uppercase tracking-[0.12em] text-[rgb(var(--bg))]">
-              {selected.metric.value} {selected.metric.label}
+            <div className="mt-6 inline-flex items-baseline gap-2 rounded-[6px] bg-[rgb(var(--mark-rgb))] px-3 py-1.5 text-[13px] font-medium text-[#17170f]">
+              <span className="font-display text-[20px] font-bold leading-none tabular-nums">
+                {selected.metric.value}
+              </span>
+              {selected.metric.label}
             </div>
 
-            <ul className="mt-8 space-y-3">
+            <ul className="mt-7 space-y-2.5">
               {selected.highlights.map((h, i) => (
-                <li key={i} className="flex gap-3 font-serifed text-[16px] leading-relaxed">
-                  <span className="accent mt-[2px] font-monoed text-[14px]">→</span>
-                  {h}
+                <li key={i} className="flex gap-3 text-[15px] leading-[1.55]">
+                  <span className="mt-[9px] h-[5px] w-[5px] shrink-0 rounded-full accent-bg" aria-hidden="true" />
+                  <span>{h}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-8 flex flex-wrap gap-2">
+            <ul className="mt-7 flex flex-wrap gap-2">
               {selected.stack.map((s) => (
-                <span key={s} className="hairline px-3 py-1.5 font-monoed text-[14px] uppercase tracking-[0.1em] text-muted-warm">
+                <li
+                  key={s}
+                  className="rounded-[5px] border border-[rgb(var(--ink)/0.14)] px-2.5 py-1 font-mono text-[11px] text-[rgb(var(--muted))]"
+                >
                   {s}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
 
             <a
               href={selected.repo}
               target="_blank"
               rel="noreferrer"
-              className="mt-8 inline-block font-monoed text-[14px] uppercase tracking-[0.14em] text-[rgb(var(--accent-rgb))] underline decoration-dotted underline-offset-4"
+              className="btn btn-primary mt-8"
             >
-              View source on GitHub ↗
+              View source on GitHub
             </a>
           </div>
         </div>

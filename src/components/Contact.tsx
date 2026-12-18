@@ -17,11 +17,11 @@ export function Contact() {
 
   const validate = (): boolean => {
     if (!name.trim() || !email.trim() || !message.trim()) {
-      setFieldErr('all fields required — please fill in name, email, and message');
+      setFieldErr('Fill in name, email and message.');
       return false;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setFieldErr('please enter a valid email address');
+      setFieldErr('Enter a valid email address.');
       return false;
     }
     setFieldErr('');
@@ -37,7 +37,7 @@ export function Contact() {
     }
     if (!WEB3FORMS_KEY) {
       errorBuzz();
-      setFieldErr('contact form is not configured yet (missing VITE_WEB3FORMS_KEY)');
+      setFieldErr('The form is not configured yet. Email me directly instead.');
       setStatus('error');
       return;
     }
@@ -52,90 +52,67 @@ export function Contact() {
           name: name.trim(),
           email: email.trim(),
           message: message.trim(),
-          subject: `Portfolio contact — ${name.trim()}`,
+          subject: `Portfolio contact: ${name.trim()}`,
           botcheck,
         }),
       });
       const data = (await res.json()) as { success?: boolean; message?: string };
       if (!res.ok || !data.success) {
-        throw new Error(data.message || 'Failed to send message');
+        throw new Error(data.message || 'The message did not send.');
       }
       confirmChord();
       setStatus('sent');
     } catch (err) {
       errorBuzz();
-      setFieldErr(err instanceof Error ? err.message : 'failed to send message — try email directly');
+      setFieldErr(err instanceof Error ? err.message : 'The message did not send. Try email directly.');
       setStatus('error');
     }
   };
 
   const mailto = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-    `Portfolio contact — ${name || 'hello'}`,
-  )}&body=${encodeURIComponent(`${message}\n\n— ${name} (${email})`)}`;
-
-  const inputCls =
-    'w-full hairline bg-transparent px-4 py-3.5 font-monoed text-[14px] text-[rgb(var(--ink))] placeholder:text-[rgb(var(--muted)/0.7)] transition-colors duration-200 focus:border-[rgb(var(--accent-rgb))] focus:outline-none';
+    `Portfolio contact: ${name || 'hello'}`,
+  )}&body=${encodeURIComponent(`${message}\n\n${name} (${email})`)}`;
 
   return (
-    <section id="contact" className="hairline-t">
-      <div className="mx-auto grid max-w-[1500px] gap-12 px-4 py-20 sm:px-8 md:py-28 lg:grid-cols-[1fr_1fr]">
-        <div className="reveal">
-          <span className="label-mono">04 / Contact</span>
-          <h2 data-clearzone className="mt-3 font-display text-[clamp(2.6rem,7vw,6rem)] font-semibold uppercase leading-[0.88]">
-            Say
-            <br />
-            <span className="accent">something</span>
-            <br />
-            nice
+    <section id="contact" className="border-t border-[rgb(var(--ink)/0.1)]">
+      <div className="mx-auto grid max-w-[1320px] gap-12 px-5 py-20 sm:px-10 md:py-28 lg:grid-cols-12 lg:gap-12">
+        <div className="reveal lg:col-span-5" data-clearzone>
+          <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1] tracking-[-0.03em]">
+            Contact
           </h2>
-          <p data-clearzone className="mt-6 max-w-md font-serifed text-lg leading-relaxed text-[rgb(var(--ink)/0.85)]">
-            Recruiting, collaborating, or just want to argue about rate-limiting algorithms? My
-            inbox is a <em>well-protected endpoint</em>.
+          <p className="mt-4 max-w-[44ch] text-[16px] leading-[1.6] text-[rgb(var(--ink)/0.85)]">
+            Hiring for an internship or a 2027 new-grad role, or want to talk about a build? Email
+            me directly, or send the form.
           </p>
 
-          <div className="mt-10 flex flex-col items-start gap-4 font-monoed text-[14px] uppercase tracking-[0.12em]">
-            <ResumeLink className="slide-link block w-fit text-[rgb(var(--accent-rgb))] hover:text-[rgb(var(--ink))]">
-              <span className="slide-inner">
-                <span>résumé ↓</span>
-                <span aria-hidden="true">résumé ↓</span>
-              </span>
-            </ResumeLink>
-            <a href={`mailto:${PROFILE.email}`} className="slide-link block w-fit text-muted-warm hover:text-[rgb(var(--ink))]">
-              <span className="slide-inner">
-                <span>{PROFILE.email}</span>
-                <span aria-hidden="true">{PROFILE.email}</span>
-              </span>
+          <div className="mt-8 flex flex-col items-start gap-3.5">
+            <a href={`mailto:${PROFILE.email}`} className="link-row">
+              {PROFILE.email}
             </a>
-            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="slide-link block w-fit text-muted-warm hover:text-[rgb(var(--ink))]">
-              <span className="slide-inner">
-                <span>linkedin ↗</span>
-                <span aria-hidden="true">linkedin ↗</span>
-              </span>
+            <ResumeLink className="link-row">Download resume</ResumeLink>
+            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="link-row">
+              LinkedIn
             </a>
-            <a href={PROFILE.github} target="_blank" rel="noreferrer" className="slide-link block w-fit text-muted-warm hover:text-[rgb(var(--ink))]">
-              <span className="slide-inner">
-                <span>github ↗</span>
-                <span aria-hidden="true">github ↗</span>
-              </span>
+            <a href={PROFILE.github} target="_blank" rel="noreferrer" className="link-row">
+              GitHub
             </a>
-            <a href={PROFILE.whatsapp} target="_blank" rel="noreferrer" className="slide-link block w-fit text-muted-warm hover:text-[rgb(var(--ink))]">
-              <span className="slide-inner">
-                <span>whatsapp ↗</span>
-                <span aria-hidden="true">whatsapp ↗</span>
-              </span>
+            <a href={PROFILE.whatsapp} target="_blank" rel="noreferrer" className="link-row">
+              WhatsApp
             </a>
-            <span className="block text-muted-warm">{PROFILE.phone}</span>
+            <span className="text-[15px] text-[rgb(var(--muted))]">{PROFILE.phone}</span>
           </div>
         </div>
 
-        <div className="reveal">
+        <div className="reveal lg:col-span-7">
           {status === 'sent' ? (
-            <div className="hairline flex h-full min-h-[320px] flex-col items-start justify-center bg-[rgb(var(--bg2))] p-10">
-              <span className="accent font-monoed text-[14px] uppercase tracking-[0.16em]">200 OK · delivered</span>
-              <h3 className="mt-3 font-display text-4xl font-semibold uppercase">Message sent</h3>
-              <p className="mt-4 max-w-sm font-serifed text-lg leading-relaxed">
-                Thanks, {name}. Your message has been sent directly to{' '}
-                <span className="accent">{PROFILE.email}</span>.
+            <div className="panel flex min-h-[360px] flex-col items-start justify-center p-7 sm:p-10">
+              <p className="font-mono text-[11px] text-[rgb(var(--accent-rgb))]">Delivered</p>
+              <h3 className="mt-2 font-display text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold leading-none tracking-[-0.02em]">
+                Message sent
+              </h3>
+              <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.6] text-[rgb(var(--ink)/0.85)]">
+                Thanks, {name}. Your message went straight to{' '}
+                <span className="font-medium text-[rgb(var(--accent-rgb))]">{PROFILE.email}</span>.
               </p>
               <button
                 type="button"
@@ -146,13 +123,13 @@ export function Contact() {
                   setMessage('');
                   setFieldErr('');
                 }}
-                className="accent-bg mt-8 px-6 py-3 font-monoed text-[14px] font-medium uppercase tracking-[0.14em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85"
+                className="btn btn-secondary mt-8"
               >
-                write another
+                Write another
               </button>
             </div>
           ) : (
-            <form onSubmit={submit} className="hairline bg-[rgb(var(--bg2))] p-6 sm:p-10" noValidate>
+            <form onSubmit={submit} className="panel p-6 sm:p-8" noValidate>
               <input
                 type="checkbox"
                 name="botcheck"
@@ -162,65 +139,66 @@ export function Contact() {
                 tabIndex={-1}
                 aria-hidden="true"
               />
-              <div className="mb-6 flex items-center justify-between font-monoed text-[14px] uppercase tracking-[0.14em] text-muted-warm">
-                <span>
-                  <span className="accent">TO</span> / {PROFILE.email}
+              <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-[16px] font-semibold">Send a message</h3>
+                <span className="font-mono text-[11px] text-[rgb(var(--muted))]">
+                  Goes to {PROFILE.email}
                 </span>
-                <span>direct to inbox</span>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block">
-                  <span className="label-mono mb-2 block">name</span>
+                  <span className="mb-2 block text-[13px] font-medium">Name</span>
                   <input
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Ada Lovelace"
-                    className={inputCls}
+                    placeholder="Your name"
+                    className="field"
                     autoComplete="name"
                   />
                 </label>
                 <label className="block">
-                  <span className="label-mono mb-2 block">email</span>
+                  <span className="mb-2 block text-[13px] font-medium">Email</span>
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="ada@analytical.engine"
-                    className={inputCls}
+                    placeholder="you@company.com"
+                    className="field"
                     autoComplete="email"
                   />
                 </label>
               </div>
 
               <label className="mt-4 block">
-                <span className="label-mono mb-2 block">message</span>
+                <span className="mb-2 block text-[13px] font-medium">Message</span>
                 <textarea
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Let's build something that shouldn't exist yet."
+                  placeholder="Tell me about the role or the project."
                   rows={5}
-                  className={`${inputCls} resize-y`}
+                  className="field resize-y"
                 />
               </label>
 
               {fieldErr && (
-                <p className="mt-4 font-monoed text-[14px] uppercase tracking-[0.1em] text-[rgb(var(--accent-rgb))]" role="alert">
+                <p className="mt-4 text-[14px] font-medium text-[rgb(var(--accent-rgb))]" role="alert">
                   {fieldErr}{' '}
                   {status === 'error' && (
-                    <a href={mailto} className="underline decoration-dotted underline-offset-4">
-                      open mail app instead →
+                    <a href={mailto} className="underline underline-offset-4">
+                      Open mail app
                     </a>
                   )}
                 </p>
               )}
+
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="accent-bg mt-6 w-full px-6 py-4 font-monoed text-[14px] font-medium uppercase tracking-[0.16em] text-[rgb(var(--bg))] transition-opacity duration-200 hover:opacity-85 disabled:opacity-60 sm:w-auto"
+                className="btn btn-primary mt-6 w-full disabled:opacity-60 sm:w-auto"
               >
-                {status === 'sending' ? 'sending…' : 'send message →'}
+                {status === 'sending' ? 'Sending…' : 'Send message'}
               </button>
             </form>
           )}

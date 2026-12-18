@@ -20,7 +20,7 @@ export function ResumeLink({ className, children }: { className?: string; childr
       href={HREF}
       download="Andliv_Shukla_Resume.pdf"
       className={className}
-      title="Download résumé (PDF)"
+      title="Download resume (PDF)"
     >
       {children}
     </a>

@@ -1,4 +1,4 @@
-import { THEMES, GREETINGS, PROJECTS, type Theme, type VariantName } from './content';
+import { THEMES, PROJECTS, VISIT_LINES, type Theme, type VariantName } from './content';
 
 export const MUTATION_KEY = 'andliv.mutation.v1';
 
@@ -47,7 +47,8 @@ export function readVisitCount(): number {
 export function computeState(visitNumber: number): MutationState {
   const seed = visitNumber * 2654435761 + 97;
   const rnd = mulberry32(seed);
-  const theme = THEMES[visitNumber % THEMES.length];
+  /* visit 1 lands on the default theme, then the accent rotates */
+  const theme = THEMES[(visitNumber - 1) % THEMES.length];
 
   const variants: VariantName[] = ['left', 'center', 'split'];
   const variant = variants[Math.floor(rnd() * variants.length)];
@@ -59,12 +60,12 @@ export function computeState(visitNumber: number): MutationState {
     [order[i], order[j]] = [order[j], order[i]];
   }
 
-  const greeting = GREETINGS[Math.floor(rnd() * GREETINGS.length)];
+  const greeting = VISIT_LINES[Math.floor(rnd() * VISIT_LINES.length)];
   const chaos = 0.35 + rnd() * 0.65;
   /* formation cycles deterministically with the visit number — the
      pre-paint script in index.html must be able to derive the same one */
   const formations = ['helix', 'knot', 'lattice'] as const;
-  const formation = formations[visitNumber % formations.length];
+  const formation = formations[(visitNumber - 1) % formations.length];
 
   return {
     visitNumber,
@@ -102,11 +103,9 @@ export function forceMutation(): void {
   window.location.reload();
 }
 
-/* Apply the theme to CSS custom properties (mirrors the pre-paint
-   script in index.html so React and the inline script never disagree). */
+/* Theme colours live in index.css so night mode can swap them without
+   inline overrides. React only sets the theme name, same as the pre-paint
+   script in index.html. */
 export function applyTheme(theme: Theme): void {
-  const r = document.documentElement;
-  r.dataset.theme = theme.name;
-  r.style.setProperty('--accent', theme.accent);
-  r.style.setProperty('--accent-rgb', theme.rgb);
+  document.documentElement.dataset.theme = theme.name;
 }

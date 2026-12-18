@@ -1,66 +1,70 @@
-import { SKILLS } from '../lib/content';
+import { SKILLS, PROFILE } from '../lib/content';
 
-const ABOUT_TEXT =
-  "I'm a B.Tech IT student at ABES Engineering College (2023–2027) who treats side projects like a lab — an AI security gate for resume screeners here, a stock trading simulator there, a distributed rate limiter and an offline-first collaborative Flutter app in between. Every build is an excuse to learn one layer deeper than the last.";
+const FACTS = [
+  { label: 'Education', value: 'ABES Engineering College' },
+  { label: 'Degree', value: 'B.Tech IT, 2023 to 2027' },
+  { label: 'Based in', value: PROFILE.location },
+  { label: 'Focus', value: 'Full-stack, backend, AI security, mobile' },
+];
+
+const STATS = [
+  { value: '4', label: 'shipped projects with public source' },
+  { value: '5', label: 'rate-limiting algorithms in TrafficShield' },
+  { value: '2027', label: 'B.Tech graduation year' },
+];
 
 export function About() {
   return (
-    <section id="about" className="hairline-t">
-      <div className="mx-auto grid max-w-[1500px] gap-12 px-4 py-20 sm:px-8 md:py-28 lg:grid-cols-[220px_1fr]">
-        <div className="reveal">
-          <span className="label-mono">01 / About</span>
-          <p className="mt-4 font-monoed text-[14px] leading-relaxed text-muted-warm">
-            Education
-            <br />
-            <span className="accent">ABES Engineering College</span>
-          </p>
-          <p className="mt-3 font-monoed text-[14px] leading-relaxed text-muted-warm">
-            Degree
-            <br />
-            <span className="text-[rgb(var(--ink))]">B.Tech IT (2023–2027)</span>
-          </p>
-          <p className="mt-3 font-monoed text-[14px] leading-relaxed text-muted-warm">
-            Focus
-            <br />
-            <span className="accent">Full-Stack · Backend · Mobile</span>
-          </p>
+    <section id="about" className="border-t border-[rgb(var(--ink)/0.1)]">
+      <div className="mx-auto grid max-w-[1320px] gap-12 px-5 py-20 sm:px-10 md:py-28 lg:grid-cols-12 lg:gap-12">
+        <div className="reveal lg:col-span-4">
+          <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1] tracking-[-0.03em]">
+            About
+          </h2>
+          <dl className="mt-8 space-y-4 text-[14px]">
+            {FACTS.map((f) => (
+              <div key={f.label}>
+                <dt className="text-[rgb(var(--muted))]">{f.label}</dt>
+                <dd className="mt-0.5 font-medium">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <div>
-          <p data-clearzone className="reveal font-serifed text-[clamp(1.5rem,3.2vw,2.6rem)] leading-[1.25]">
-            {ABOUT_TEXT}
+        <div className="lg:col-span-8">
+          <p
+            data-clearzone
+            className="reveal max-w-[60ch] font-display text-[clamp(1.35rem,2.4vw,2rem)] font-medium leading-[1.32] tracking-[-0.01em]"
+          >
+            I am a B.Tech IT student at ABES Engineering College, Ghaziabad. I treat side projects
+            like a lab: an AI security gate for resume screeners, a stock trading simulator, a
+            distributed rate limiter and an offline-first Flutter app. Each build takes me one
+            layer deeper into how software works.
           </p>
 
-          <div className="reveal mt-14 grid gap-10 sm:grid-cols-3">
-            {[
-              { n: '4', l: 'featured projects built' },
-              { n: '5', l: 'rate-limiting algorithms engineered' },
-              { n: '2027', l: 'b.tech it · abes engineering college' },
-            ].map((s) => (
-              <div key={s.l} className="hairline-t pt-4">
-                <div className="font-display text-4xl font-semibold">
-                  <span className="accent">{s.n}</span>
+          <div className="reveal mt-12 grid gap-8 border-t border-[rgb(var(--ink)/0.1)] pt-8 sm:grid-cols-3">
+            {STATS.map((s) => (
+              <div key={s.label}>
+                <div className="font-display text-[44px] font-bold leading-none tracking-[-0.03em] tabular-nums">
+                  {s.value}
                 </div>
-                <div className="mt-1 font-monoed text-[14px] uppercase tracking-[0.14em] text-muted-warm">{s.l}</div>
+                <div className="mt-2 text-[13px] leading-[1.45] text-[rgb(var(--muted))]">
+                  {s.label}
+                </div>
               </div>
             ))}
           </div>
 
-          {/* technical skills */}
-          <div className="reveal mt-16">
-            <div className="mb-5 flex items-center justify-between">
-              <span className="label-mono">Technical skills</span>
-            </div>
-            <div className="space-y-4">
+          <div className="reveal mt-12">
+            <h3 className="text-[15px] font-semibold">Technical skills</h3>
+            <dl className="mt-4 grid gap-x-10 sm:grid-cols-2">
               {SKILLS.map((s) => (
-                <div key={s.name} className="hairline-t flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 pt-3">
-                  <span className="font-serifed text-lg italic">{s.name}</span>
-                  <span className="font-monoed text-[14px] uppercase tracking-[0.12em] text-muted-warm">
-                    {s.items.join(' · ')}
-                  </span>
+                <div key={s.name} className="border-t border-[rgb(var(--ink)/0.1)] py-3.5">
+                  <dt className="text-[13px] font-medium text-[rgb(var(--muted))]">{s.name}</dt>
+                  <dd className="mt-1 text-[15px] leading-[1.5]">{s.items.join(', ')}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         </div>
       </div>
