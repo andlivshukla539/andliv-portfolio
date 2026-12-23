@@ -14,6 +14,17 @@ export function Contact() {
   const [botcheck, setBotcheck] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
   const [fieldErr, setFieldErr] = useState('');
+  const [copyLabel, setCopyLabel] = useState('Copy email');
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopyLabel('Copied');
+    } catch {
+      setCopyLabel('Copy failed');
+    }
+    window.setTimeout(() => setCopyLabel('Copy email'), 2000);
+  };
 
   const validate = (): boolean => {
     if (!name.trim() || !email.trim() || !message.trim()) {
@@ -87,9 +98,18 @@ export function Contact() {
           </p>
 
           <div className="mt-8 flex flex-col items-start gap-3.5">
-            <a href={emailLink()} target="_blank" rel="noreferrer" className="link-row">
-              {PROFILE.email}
-            </a>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <a href={emailLink()} target="_blank" rel="noreferrer" className="link-row">
+                {PROFILE.email}
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="link-row text-[13px] text-[rgb(var(--muted))]"
+              >
+                {copyLabel}
+              </button>
+            </div>
             <ResumeLink className="link-row">Download resume</ResumeLink>
             <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="link-row">
               LinkedIn

@@ -7,7 +7,6 @@ import { Experience } from './components/Experience';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { syncGenomeDrive } from './lib/genomeDrive';
-import { GenomeHUD } from './components/GenomeHUD';
 import { Collapse } from './components/Collapse';
 import { initMutation, applyTheme } from './lib/mutation';
 import { PROJECTS } from './lib/content';
@@ -150,7 +149,6 @@ export default function App() {
       <Suspense fallback={null}>
         <GenomeCanvas />
       </Suspense>
-      <GenomeHUD />
 
       {/* dense scanline veil in the black theme */}
       {night && (

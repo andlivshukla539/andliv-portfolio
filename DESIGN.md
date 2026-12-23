@@ -38,8 +38,7 @@ Three.js). No new dependencies.
 
 - Seeded visit configuration: accent theme and formation rotate per visit.
 - Visitor genome: pointer, scroll, click and key events feed the hash and erode
-  integrity, shown in a slim strip fixed to the bottom edge. The page keeps
-  bottom padding, so the strip never covers content.
+  integrity.
 - Dark theme: the wave dots read the live CSS accent, so they use the lighter
   dark-theme accent.
 - Burn ritual: archives the visit to the fossil record and loads the next
@@ -47,7 +46,8 @@ Three.js). No new dependencies.
 - Contact form: Web3Forms when `VITE_WEB3FORMS_KEY` is set, honest error with
   a Gmail compose link when it is not.
 - Email links: open Gmail compose in a new tab, because a `mailto:` link opens
-  a dead "select an app" dialog on PCs with no mail app set.
+  a dead "select an app" dialog on PCs with no mail app set. A "Copy email"
+  button next to the address copies it for visitors on other mail apps.
 
 ## Notes
 

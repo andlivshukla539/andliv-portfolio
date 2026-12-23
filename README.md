@@ -14,8 +14,7 @@ button swaps to a dark theme.
   near-black night ground with lighter accents. `?night=1` and `?night=0` pick
   a theme from the URL.
 - **Visitor genome**: pointer moves, scrolls, clicks and keys feed an
-  incremental FNV-1a hash and erode integrity. The live readout sits in a slim
-  strip fixed to the bottom edge.
+  incremental FNV-1a hash and erode integrity.
 - **Integrity decay**: interactions chip at integrity; time erodes it over about
   seven minutes. Decay makes the wave dots jitter.
 - **Burn ritual and fossil record**: burn scatters the wave, archives the visit
@@ -27,7 +26,9 @@ button swaps to a dark theme.
   it, and burn blows the dots apart. On phones it sits above the hero copy.
   Reduced motion draws one still frame, and a WebGL failure hides the canvas.
 - **Contact form**: sends through Web3Forms when `VITE_WEB3FORMS_KEY` is set.
-  Without the key it shows an honest error and a Gmail compose link.
+  Without the key it shows an honest error and a Gmail compose link. Email links
+  open Gmail compose, and a "Copy email" button copies the address for visitors
+  on other mail apps.
 - **Résumé**: any PDF in `src/assets` becomes the download link, so a missing
   file hides the button instead of leading to a 404.
 - **Sound**: short Web Audio stings for actions, unlocked on the first pointer
@@ -37,8 +38,6 @@ button swaps to a dark theme.
 
 Hero, About and technical skills, Selected work (expandable rows plus a case
 study dialog), Experience and education, Contact, Footer with the burn ritual.
-The genome readout is a slim strip fixed to the bottom edge; the page keeps
-bottom padding so it never covers content.
 
 ## Structure
 
@@ -49,7 +48,7 @@ bottom padding so it never covers content.
 - `src/lib/audio.ts`: Web Audio stings
 - `src/lib/content.ts`: all portfolio content and the accent themes
 - `src/components/`: Header, Hero, About, Projects, Experience, Contact, Footer,
-  GenomeCanvas (lazy chunk), GenomeHUD, Collapse, ResumeLink, Resume
+  GenomeCanvas (lazy chunk), Collapse, ResumeLink, Resume
 - `src/hooks/useReveal.ts`, `src/hooks/useGlitch.ts`: scroll reveals and the
   dark-theme ticker glitch
 - `DESIGN.md`: design system and 3D layer notes

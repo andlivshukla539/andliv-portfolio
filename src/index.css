@@ -67,8 +67,6 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
-    /* room for the fixed genome strip at the bottom edge */
-    padding-bottom: 32px;
     transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
   }
 
