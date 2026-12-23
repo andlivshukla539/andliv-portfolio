@@ -27,7 +27,7 @@ button swaps to a dark theme.
   it, and burn blows the dots apart. On phones it sits above the hero copy.
   Reduced motion draws one still frame, and a WebGL failure hides the canvas.
 - **Contact form**: sends through Web3Forms when `VITE_WEB3FORMS_KEY` is set.
-  Without the key it shows an honest error and a mailto fallback.
+  Without the key it shows an honest error and a Gmail compose link.
 - **Résumé**: any PDF in `src/assets` becomes the download link, so a missing
   file hides the button instead of leading to a 404.
 - **Sound**: short Web Audio stings for actions, unlocked on the first pointer

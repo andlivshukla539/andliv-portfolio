@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PROFILE } from '../lib/content';
+import { PROFILE, emailLink } from '../lib/content';
 import { confirmChord, errorBuzz } from '../lib/audio';
 import { ResumeLink } from './ResumeLink';
 
@@ -69,9 +69,10 @@ export function Contact() {
     }
   };
 
-  const mailto = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
+  const writeLink = emailLink(
     `Portfolio contact: ${name || 'hello'}`,
-  )}&body=${encodeURIComponent(`${message}\n\n${name} (${email})`)}`;
+    `${message}\n\n${name} (${email})`,
+  );
 
   return (
     <section id="contact" className="border-t border-[rgb(var(--ink)/0.1)]">
@@ -86,7 +87,7 @@ export function Contact() {
           </p>
 
           <div className="mt-8 flex flex-col items-start gap-3.5">
-            <a href={`mailto:${PROFILE.email}`} className="link-row">
+            <a href={emailLink()} target="_blank" rel="noreferrer" className="link-row">
               {PROFILE.email}
             </a>
             <ResumeLink className="link-row">Download resume</ResumeLink>
@@ -186,8 +187,13 @@ export function Contact() {
                 <p className="mt-4 text-[14px] font-medium text-[rgb(var(--accent-rgb))]" role="alert">
                   {fieldErr}{' '}
                   {status === 'error' && (
-                    <a href={mailto} className="underline underline-offset-4">
-                      Open mail app
+                    <a
+                      href={writeLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-4"
+                    >
+                      Open Gmail
                     </a>
                   )}
                 </p>

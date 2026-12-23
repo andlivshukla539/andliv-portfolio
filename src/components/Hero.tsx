@@ -1,4 +1,4 @@
-import { PROFILE, TICKER_ITEMS } from '../lib/content';
+import { PROFILE, TICKER_ITEMS, emailLink } from '../lib/content';
 import { useGlitch } from '../hooks/useGlitch';
 import { tick } from '../lib/audio';
 import { ResumeLink } from './ResumeLink';
@@ -32,7 +32,13 @@ export function Hero({ night = false }: { night?: boolean }) {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-3">
-            <a href={`mailto:${PROFILE.email}`} className="btn btn-primary" onClick={() => tick(1500)}>
+            <a
+              href={emailLink()}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-primary"
+              onClick={() => tick(1500)}
+            >
               Email me
             </a>
             <ResumeLink className="btn btn-secondary">Download resume</ResumeLink>

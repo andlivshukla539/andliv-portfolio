@@ -201,3 +201,12 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/andliv-shukla/',
   website: 'https://andliv.vercel.app',
 };
+
+/* Opens Gmail compose in a new tab. mailto: opens a dead "select an app" dialog
+   on PCs with no mail app set. */
+export function emailLink(subject = '', body = '') {
+  const params = new URLSearchParams({ view: 'cm', fs: '1', to: PROFILE.email });
+  if (subject) params.set('su', subject);
+  if (body) params.set('body', body);
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}

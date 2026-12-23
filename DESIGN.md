@@ -45,7 +45,9 @@ Three.js). No new dependencies.
 - Burn ritual: archives the visit to the fossil record and loads the next
   configuration.
 - Contact form: Web3Forms when `VITE_WEB3FORMS_KEY` is set, honest error with
-  a mailto fallback when it is not.
+  a Gmail compose link when it is not.
+- Email links: open Gmail compose in a new tab, because a `mailto:` link opens
+  a dead "select an app" dialog on PCs with no mail app set.
 
 ## Notes
 
